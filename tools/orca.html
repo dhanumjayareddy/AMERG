@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORCA Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="orca.html" class="nav-link active">ORCA</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>ORCA</h1>
+                    <p class="hero-subtitle">Free Quantum Chemistry for Aromatic Systems</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why ORCA?</h2>
+                    <p>Free, powerful quantum chemistry package with excellent TD-DFT capabilities for aromatic systems</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon orca-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Free Software</h3>
+                        <p>Academic license available at no cost</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon orca-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Fast TD-DFT</h3>
+                        <p>Efficient excited state calculations</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon orca-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Advanced Methods</h3>
+                        <p>CCSD(T), CASPT2, and multi-reference</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> Getting Started</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Download and Installation</h3>
+                                <div class="step-by-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Register and Download</h4>
+                                        <p>Get ORCA from the official website:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># 1. Register at https://orcaforum.cec.mpg.de/
+# 2. Download ORCA for your platform
+# 3. Extract the archive
+tar xzf orca_5_0_4_linux_x86-64_shared_openmpi415.tgz
+sudo mv orca_5_0_4_linux_x86-64_shared_openmpi415 /opt/orca
+
+# 4. Set up environment
+echo 'export PATH=$PATH:/opt/orca' >> ~/.bashrc
+echo 'export ORCA=/opt/orca' >> ~/.bashrc
+source ~/.bashrc
+
+# 5. Test installation
+orca</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Academic License</h4>
+                                            <p>ORCA is free for academic use. Commercial licenses are available for industry applications.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-by-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Basic ORCA Input</h4>
+                                        <p>Structure of ORCA input files:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-ini">! B3LYP def2-SVP Opt Freq TightSCF
+
+# Tryptophan TD-DFT Calculation
+# Ground state optimization followed by excited states
+
+* xyz 0 1
+C    0.000000    0.000000    0.000000
+H    0.000000    0.000000    0.000000
+N    0.000000    0.000000    0.000000
+O    0.000000    0.000000    0.000000
+C    1.200000    0.000000    0.000000
+H    1.400000    0.000000    0.000000
+N    1.400000    0.000000    0.000000
+O    1.200000    0.000000    0.000000
+C    2.600000    1.400000    0.000000
+H    3.200000    1.400000    0.000000
+N    1.600000    0.000000    0.000000
+O    2.400000    0.000000    0.000000
+*</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Input Format</h4>
+                                            <p>ORCA uses ! for keywords, * for coordinates, and % for special blocks.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-atom"></i> TD-DFT Calculations</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Excited States of Aromatic Residues</h3>
+                                <p>Calculate excitation energies and properties:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">! B3LYP def2-TZVP TightSCF Grid5
+%tddft
+  nroots 10
+  tda true
+  maxdim 15
+end
+
+# TD-DFT calculation for tryptophan
+# TDA approximation for better excited states
+
+* xyzfile 0 1 tryptophan_opt.xyz</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> TDA vs Full TD-DFT</h4>
+                                    <p>TDA (Tamm-Dancoff Approximation) is faster and often more stable for charge-transfer states.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Solvent Effects</h3>
+                                <p>Model protein environment with CPCM:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">! B3LYP def2-TZVP TightSCF CPCM(water)
+%cosmo
+  epsilon 78.4
+  cavitytype sas
+  radii "SMD"
+end
+
+# Water environment calculation
+# For protein-like environment, use epsilon 4.0
+
+* xyzfile 0 1 tryptophan_opt.xyz</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Charge Transfer Analysis</h3>
+                                <p>Analyze electron transfer between aromatics:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">! B3LYP def2-TZVP TightSCF
+%tddft
+  nroots 20
+  tda true
+  printdensities 1
+  printexcitons 1
+end
+
+# Natural transition orbitals
+%plots
+  format gaussian
+  gap 0.1
+  nroots 5
+end
+
+* xyzfile 0 1 trp_tyr_dimer.xyz</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-bar"></i> Advanced Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Excited State Properties</h3>
+                                <p>Calculate oscillator strengths and transition dipoles:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import re
+import numpy as np
+
+def parse_orca_tddft(filename):
+    """Parse ORCA TD-DFT output"""
+    excitations = []
+    
+    with open(filename, 'r') as f:
+        content = f.read()
+    
+    # Find TD-DFT section
+    tddft_match = re.search(r'TD-DFT EXCITED STATES(.*?)\n', content, re.DOTALL)
+    if tddft_match:
+        tddft_text = tddft_match.group(1)
+        
+        # Parse each excitation
+        for match in re.finditer(r'(\d+):\s+([\d.]+)\s+eV\s+([\d.]+)\s+nm\s+f=\s*([\d.]+)', tddft_text):
+            state = int(match.group(1))
+            energy = float(match.group(2))
+            wavelength = float(match.group(3))
+            osc_strength = float(match.group(4))
+            excitations.append((state, energy, wavelength, osc_strength))
+    
+    return excitations
+
+# Calculate transition dipole moments
+def calculate_transition_dipole(osc_strength, energy_ev):
+    """Calculate transition dipole moment from oscillator strength"""
+    # Convert eV to Hartree
+    energy_hartree = energy_ev / 27.2114
+    
+    # Calculate transition dipole (in atomic units)
+    mu_au = np.sqrt(3 * osc_strength / (2 * energy_hartree))
+    
+    # Convert to Debye
+    mu_debye = mu_au * 2.541746
+    
+    return mu_debye
+
+# Usage
+excitations = parse_orca_tddft('tryptophan.out')
+print("State   Energy (eV)   λ (nm)   f      μ (D)")
+print("-" * 55)
+
+for state, energy, wavelength, f in excitations:
+    mu = calculate_transition_dipole(f, energy)
+    print(f"{state:2d}   {energy:8.3f}   {wavelength:6.1f}   {f:.3f}   {mu:.2f}")</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Förster Radius Calculation</h3>
+                                <p>Calculate energy transfer parameters:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import numpy as np
+from scipy.integrate import simps
+
+def forster_radius_orca(donor_file, acceptor_file, kappa2=2/3, QD=0.2, n=1.33):
+    """Calculate Förster radius from ORCA TD-DFT results"""
+    
+    # Parse donor emission and acceptor absorption
+    donor_excitations = parse_orca_tddft(donor_file)
+    acceptor_excitations = parse_orca_tddft(acceptor_file)
+    
+    # Create spectral overlap integral
+    wavelengths = np.linspace(250, 400, 1000)
+    
+    # Donor emission spectrum (simplified)
+    donor_emission = np.zeros_like(wavelength)
+    for state, energy, wavelength, f in donor_excitations:
+        if f > 0.01:  # Only significant transitions
+            # Gaussian broadening
+            sigma = 10  # nm
+            donor_emission += f * np.exp(-(wavelengths - wavelength)**2 / (2 * sigma**2))
+    
+    # Acceptor absorption spectrum
+    acceptor_absorption = np.zeros_like(wavelengths)
+    for state, energy, wavelength, f in acceptor_excitations:
+        if f > 0.01:
+            sigma = 10
+            acceptor_absorption += f * np.exp(-(wavelengths - wavelength)**2 / (2 * sigma**2))
+    
+    # Calculate overlap integral J
+    J = simps(donor_emission * acceptor_absorption / wavelengths**4, wavelengths)
+    
+    # Calculate Förster radius
+    constant = 8.79e-25  # M^-1 cm^3
+    R0_6 = (constant * kappa2 * QD * J) / (n**4)
+    R0 = (R0_6 ** (1/6)) * 1e10  # Convert to Angstroms
+    
+    return R0
+
+# Example: Trp (donor) to Tyr (acceptor)
+R0 = forster_radius_orca('trp_tddft.out', 'tyr_tddft.out')
+print(f"Förster radius: {R0:.1f} Å")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cogs"></i> Advanced ORCA Features</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Multi-Reference Calculations</h3>
+                                <p>CASSCF for challenging excited states:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">! CASSCF(6,6) def2-TZVP TightSCF
+%casscf
+  nel 6
+  norb 6
+  nroot 5
+  mult 1
+  maxiter 200
+end
+
+# CASSCF for tryptophan
+# 6 electrons in 6 orbitals (π system)
+
+* xyzfile 0 1 tryptophan.xyz</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Active Space Selection</h4>
+                                    <p>For aromatic systems, include π and π* orbitals in the active space.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Dispersion Corrections</h3>
+                                <p>Include D3 dispersion for accurate interactions:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">! B3LYP-D3BJ def2-TZVP Opt Freq TightSCF
+
+# Grimme D3 with Becke-Johnson damping
+# Important for aromatic-aromatic interactions
+
+* xyzfile 0 1 aromatic_dimer.xyz</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-keyboard"></i> Essential ORCA Keywords</h3>
+                            <div class="keyword-list">
+                                <div class="keyword-item">
+                                    <code>def2-SVP/TZVP</code>
+                                    <span>Basis sets</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <code>TightSCF</code>
+                                    <span>SCF convergence</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <code>Grid5</code>
+                                    <span>Integration grid</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <code>CPCM</code>
+                                    <span>Solvent model</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <code>D3BJ</code>
+                                    <span>Dispersion correction</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <code>TDA</code>
+                                    <span>Tamm-Dancoff approximation</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-chart-line"></i> ORCA vs Gaussian</h3>
+                            <div class="comparison-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>ORCA</th>
+                                            <th>Gaussian</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Cost</td>
+                                            <td class="advantage">Free (Academic)</td>
+                                            <td>Commercial</td>
+                                        </tr>
+                                        <tr>
+                                            <td>TD-DFT Speed</td>
+                                            <td class="advantage">Very Fast</td>
+                                            <td>Fast</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Basis Sets</td>
+                                            <td>def2, Ahlrichs</td>
+                                            <td class="advantage">Pople, Dunning</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Multi-Reference</td>
+                                            <td class="advantage">CASSCF, CASPT2</td>
+                                            <td>Limited</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Common Issues</h3>
+                            <ul class="issues-list">
+                                <li><strong>SCF Convergence:</strong> Try TightSCF, Grid5, or different initial guess</li>
+                                <li><strong>Memory:</strong> Use %pal nprocs for parallel execution</li>
+                                <li><strong>Basis Set:</strong> def2-SVP for geometry, def2-TZVP for final</li>
+                                <li><strong>Charge Transfer:</strong> Use range-separated functionals like CAM-B3LYP</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on ORCA projects for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Aromatic Spectra</h3>
+                        <p>Calculate absorption spectra of aromatic residues</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Optimize ground state geometry</div>
+                            <div class="step">2. Run TD-DFT calculation</div>
+                            <div class="step">3. Extract excitation energies</div>
+                            <div class="step">4. Generate absorption spectrum</div>
+                            <div class="step">5. Compare with experiment</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: FRET Analysis</h3>
+                        <p>Calculate Förster radii for aromatic pairs</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. TD-DFT for donor (Trp)</div>
+                            <div class="step">2. TD-DFT for acceptor (Tyr)</div>
+                            <div class="step">3. Calculate spectral overlap</div>
+                            <div class="step">4. Compute Förster radius</div>
+                            <div class="step">5. Analyze distance dependence</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Aromatic Dimer</h3>
+                        <p>Study π-π stacking interactions</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Build aromatic dimer</div>
+                            <div class="step">2. Optimize with D3 dispersion</div>
+                            <div class="step">3. Calculate interaction energy</div>
+                            <div class="step">4. Analyze charge transfer</div>
+                            <div class="step">5. Study distance dependence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Free quantum chemistry tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="gromacs.html">GROMACS</a></li>
+                        <li><a href="vmd.html">VMD</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="https://orcaforum.cec.mpg.de/" target="_blank">ORCA Forum</a></li>
+                        <li><a href="https://orcaforum.cec.mpg.de/Documentation.php" target="_blank">Manual</a></li>
+                        <li><a href="https://orcaforum.cec.mpg.de/Examples.php" target="_blank">Examples</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

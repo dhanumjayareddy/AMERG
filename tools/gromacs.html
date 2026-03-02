@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROMACS Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="gromacs.html" class="nav-link active">GROMACS</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>GROMACS</h1>
+                    <p class="hero-subtitle">Molecular Dynamics for Aromatic Protein Systems</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why GROMACS?</h2>
+                    <p>Powerful molecular dynamics package for simulating aromatic residue dynamics and energy transport</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3>Force Fields</h3>
+                        <p>Comprehensive biomolecular force fields including AMBER, CHARMM, OPLS</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Analysis Tools</h3>
+                        <p>Built-in tools for RMSD, distances, angles, and energy analysis</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Energy Analysis</h3>
+                        <p>Calculate potential energy, kinetic energy, and non-bonded interactions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> System Preparation</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Convert PDB to GROMACS Format</h3>
+                                <p>Transform protein structures for MD simulation:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Using pdb2gmx
+gmx pdb2gmx -f protein_with_trp.pdb -o processed.gro -p topol.top -ff amber99sb-ildn
+
+# Using editconf for box definition
+gmx editconf -f processed.gro -o boxed.gro -c 1 -d 1.0 -bt cubic
+
+# Check the output
+cat processed.gro | head -20</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Force Field Selection</h4>
+                                    <p>AMBER99SB-ILDN is recommended for proteins with aromatic residues. CHARMM36m also works well.</p>
+                                </div>
+                            </div>
+                                
+                                <div class="tutorial-section">
+                                    <h3>Define Simulation Box</h3>
+                                    <p>Create periodic boundary conditions:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Define box dimensions
+gmx editconf -f processed.gro -o boxed.gro -c 1 -d 1.0 -bt cubic
+
+# Center protein in box
+gmx editconf -f boxed.gro -o centered.gro -c 1 -d 1.0 -center
+
+# Minimum distance from box edges
+gmx editconf -f centered.gro -o final.gro -c 1 -d 1.0 -box 10.0</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cogs"></i> Solvation and Ions</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Solvate the System</h3>
+                                <p>Add water and neutralize charges:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Solvate with TIP3P water
+gmx solvate -cp centered.gro -cs spc216.gro -p topol.top -o solvated.gro
+
+# Add ions to neutralize
+gmx grompp -f solvated.gro -c topol.top -p ions.top -o ions.gro -maxwarn 1
+gmx genion -p ions.top -o solvated_ions.gro -pname NA -conc 0.15 -neutral</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Ion Concentration</h4>
+                                    <p>Use physiological ion concentrations (0.15 M NaCl) for realistic simulations.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-rocket"></i> Energy Minimization</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Create MDP File</h3>
+                                <p>Parameters for energy minimization:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">; Energy minimization mdp file
+integrator  = steep
+emtol       = 1000
+emstep       = 0.01
+nsteps      = 50000
+cutoff-scheme = Verlet
+ns_type     = simple
+nstlist     = 1000
+nstenergy    = 1000
+nstlog       = 1000
+continuation = no
+constraint_algorithm = Lincs
+constraints = none
+vdwtype     = Cut-off
+rcoulomb    = 1.0
+rvdw        = 1.0
+pbc         = xyz
+DispCorr    = EnerPres-Opt
+DispCoeffs   = 0.0 0.0 0.0</code></pre>
+                                </div>
+                                
+                                <div class="tutorial-section">
+                                    <h3>Run Minimization</h3>
+                                    <p>Execute the minimization:</p>
+                                    <div class="code-block">
+                                        <pre><code class="language-bash"># Generate run input
+gmx grompp -f solvated_ions.gro -c topol.top -p em.mdp -o em.tpr -maxwarn 1
+
+# Run minimization
+gmx mdrun -deffnm em -s topol.top -cpi 1000 -nsteps 50000 -nt 1</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-line"></i> Production MD</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Equilibration Phase</h3>
+                                <p>Gradually heat the system:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">; NVT equilibration mdp
+integrator  = md
+dt          = 0.002
+nsteps      = 500000
+nstxout     = 5000
+nstvout     = 5000
+nstenergy    = 1000
+nstlog       = 1000
+continuation = yes
+tcoupl      = V
+tau_p        = 1.0
+ref_t       = 300
+refcoord    = com
+PBC         = xyz
+constraints = none
+vdwtype     = Cut-off
+rcoulomb    = 1.0
+rvdw        = 1.0</code></pre>
+                                </div>
+                                
+                                <div class="tutorial-section">
+                                    <h3>NPT Equilibration</h3>
+                                    <p>Adjust pressure and density:</p>
+                                    <div class="code-block">
+                                        <pre><code class="language-ini">; NPT equilibration mdp
+integrator  = md
+dt          = 0.002
+nsteps      = 500000
+nstxout     = 5000
+nstvout     = 5000
+nstenergy    = 1000
+nstlog       = 1000
+continuation = yes
+tcoupl      = Berendsen
+tau_p        = 1.0
+tau_t        = 1.0
+ref_p       = 1.0
+ref_t       = 300
+PBC         = xyz
+compress     = 1
+compress-args = -1
+constraints = none
+vdwtype     = Cut-off
+rcoulomb    = 1.0
+rvdw        = 1.0</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Production Run</h3>
+                                <p>Main simulation for data collection:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-ini">; Production mdp
+integrator  = md
+dt          = 0.002
+nsteps      = 50000000
+nstxout     = 50000
+nstvout     = 50000
+nstenergy    = 10000
+nstlog       = 10000
+continuation = yes
+tcoupl      = V
+PBC         = xyz
+constraints = none
+vdwtype     = Cut-off
+rcoulomb    = 1.0
+rvdw        = 1.0</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-chart-bar"></i> Analysis Commands</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <code>gmx energy</code>
+                                <span>Calculate potential energies</span>
+                            </div>
+                            <div class="command-item">
+                                <code>gmx rms</code>
+                                <span>Root mean square deviation</span>
+                            </div>
+                            <div class="command-item">
+                                <code>gmx distance</code>
+                                <span>Measure specific distances</span>
+                            </div>
+                            <div class="command-item">
+                                <code>gmx angle</code>
+                                <span>Bond angle analysis</span>
+                            </div>
+                            <div class="command-item">
+                                <code>gmx gyrate</code>
+                                <span>Radius of gyration</span>
+                            </div>
+                            <div class="command-item">
+                                <code>gmx sasa</code>
+                                <span>Solvent accessible surface area</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3><i class="fas fa-microscope"></i> Aromatic Analysis</h3>
+                        <p>Specialized analysis for aromatic residues:</p>
+                        <div class="code-block">
+                            <pre><code class="language-bash"># Extract aromatic residue trajectories
+gmx trjconv -s production.xtc -o aromatic_trp.xtc -f trp
+
+# Calculate distances between aromatics
+gmx distance -s production.xtc -select 'resname TRP and name CA' -od aromatic_distances.xvg -all
+
+# Create index file for aromatic residues
+make_ndx -f aromatic_residues.ndx -select 'resname TRP TYR PHE'
+
+# RMSD of aromatic residues
+gmx rms -s production.xtc -n aromatic_residues.ndx -o aromatic_rmsd.xvg -fit none</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Energy Transfer Analysis</h4>
+                                    <p>Track distances between aromatic residues over time to study FRET dynamics.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-cogs"></i> Advanced Settings</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <span class="setting-label">Temperature coupling:</span>
+                                <span class="setting-value">V-rescale (velocity)</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Pressure coupling:</span>
+                                <span class="setting-value">Parrinello-Rahman</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Constraints:</span>
+                                <span class="setting-value">LINCS for bonds</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Long-range electrostatics:</span>
+                                <span class="setting-value">PME (Particle Mesh Ewald)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on GROMACS simulations for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Tryptophan Dynamics</h3>
+                        <p>Simulate tryptophan in protein environment</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Prepare protein with tryptophan</div>
+                            <div class="step">2. Solvate and ionize</div>
+                            <div class="step">3. Energy minimization</div>
+                            <div class="step">4. Equilibrate (NVT)</div>
+                            <div class="step">5. Equilibrate (NPT)</div>
+                            <div class="step">6. Production MD (100 ns)</div>
+                            <div class="step">7. Analyze aromatic interactions</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: Aromatic Network Analysis</h3>
+                        <p>Study energy transfer between aromatic residues</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Set up aromatic residue tracking</div>
+                            <div class="step">2. Run 50 ns simulation</div>
+                            <div class="step">3. Extract distance data</div>
+                            <div class="step">4. Calculate FRET efficiency</div>
+                            <div class="step">5. Visualize network dynamics</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Membrane Protein</h3>
+                        <p>Simulate aromatic residues in membrane environment</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Insert protein into membrane</div>
+                            <div class="step">2. Add lipid bilayer</div>
+                            <div class="step">3. Solvate with water</div>
+                            <div class="step">4. Equilibrate membrane system</div>
+                            <div class="step">5. Production MD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Molecular dynamics tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="https://www.gromacs.org" target="_blank">GROMACS Documentation</a></li>
+                        <li><a href="https://www.gromacs.org/documentation/" target="_blank">Manual</a></li>
+                        <li><a href="https://www.gromacs.org/tutorials/" target="_blank">Tutorials</a></li>
+                        <li><a href="https://www.gromacs.org/forums/" target="_blank">Forums</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

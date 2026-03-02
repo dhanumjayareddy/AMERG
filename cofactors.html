@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cofactors - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="cofactors.html" class="nav-link active">Cofactors</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cofactors-main">
+        <section class="cofactors-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Biological Cofactors</h1>
+                    <p class="hero-subtitle">Essential redox cofactors in biological energy transport networks</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">785.6</div>
+                        <div class="stat-label">FAD Molecular Weight (Da)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">663.4</div>
+                        <div class="stat-label">NADH Molecular Weight (Da)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">370-450</div>
+                        <div class="stat-label">FAD Absorption λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">260-340</div>
+                        <div class="stat-label">NADH Absorption λ<sub>max</sub> (nm)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-flask"></i> FAD - Flavin Adenine Dinucleotide</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Chemical Structure</h3>
+                                    <p>FAD consists of a flavin mononucleotide (FMN) bound to adenosine diphosphate via a pyrophosphate linkage. The isoalloxazine ring system provides the characteristic photochemical properties.</p>
+                                    <div class="chemical-formula">
+                                        <strong>Molecular Formula:</strong> C₂₇H₃₃N₉O₁₅P₂
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Redox Properties</h3>
+                                    <ul class="property-list">
+                                        <li><strong>Redox couple:</strong> FAD/FADH₂ (two-electron carrier)</li>
+                                        <li><strong>Reduction potential:</strong> E°' ≈ -0.219 V (vs NHE, pH 7.0)</li>
+                                        <li><strong>Electron capacity:</strong> 2 electrons per molecule</li>
+                                        <li><strong>Redox states:</strong> Oxidized (yellow), semiquinone (blue), fully reduced (colorless)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Spectroscopic Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Absorption maxima:</span>
+                                            <span class="value">370 nm, 450 nm (oxidized)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Emission maximum:</span>
+                                            <span class="value">520-530 nm (oxidized)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Quantum yield:</span>
+                                            <span class="value">0.05-0.40 (environment-dependent)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Fluorescence lifetime:</span>
+                                            <span class="value">2-5 ns (multi-exponential)</span>
+                                        </div>
+                                    </div>
+                                    <p class="note"><strong>Environmental sensitivity:</strong> Fluorescence strongly quenched upon reduction to FADH₂.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> NADH - Nicotinamide Adenine Dinucleotide</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Chemical Structure</h3>
+                                    <p>NADH consists of two nucleotides joined through phosphate groups: nicotinamide ribose phosphate and adenine ribose phosphate. The nicotinamide ring provides the redox activity.</p>
+                                    <div class="chemical-formula">
+                                        <strong>Molecular Formula:</strong> C₂₁H₂₇N₇O₁₄P₂
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Redox Properties</h3>
+                                    <ul class="property-list">
+                                        <li><strong>Redox couple:</strong> NAD⁺/NADH (hydride transfer)</li>
+                                        <li><strong>Reduction potential:</strong> E°' ≈ -0.320 V (vs NHE, pH 7.0)</li>
+                                        <li><strong>Electron capacity:</strong> 2 electrons as hydride (H⁻)</li>
+                                        <li><strong>Redox states:</strong> NAD⁺ (no fluorescence), NADH (fluorescent)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Spectroscopic Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Absorption maxima:</span>
+                                            <span class="value">260 nm (adenine), 340 nm (nicotinamide)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Emission maximum:</span>
+                                            <span class="value">440-470 nm (NADH only)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Quantum yield:</span>
+                                            <span class="value">0.01-0.02 (very low)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Fluorescence lifetime:</span>
+                                            <span class="value">0.3-1.0 ns (very short)</span>
+                                        </div>
+                                    </div>
+                                    <p class="note"><strong>Redox sensitivity:</strong> Only NADH is fluorescent; NAD⁺ is non-fluorescent.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-network-wired"></i> Energy Transfer Networks</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>FRET Interactions with Aromatics</h3>
+                                    <p>Both cofactors participate in energy transfer with aromatic residues:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>FAD as acceptor:</strong> Strong overlap with tryptophan emission (R₀ ≈ 25-30 Å)</li>
+                                        <li><strong>NADH as acceptor:</strong> Good overlap with tryptophan (R₀ ≈ 20-25 Å)</li>
+                                        <li><strong>Spectral complementarity:</strong> UV-absorbing aromatics transfer energy to visible-absorbing cofactors</li>
+                                        <li><strong>Directional energy flow:</strong> UV → aromatic → visible cofactor cascade</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Biological Energy Cascades</h3>
+                                    <p>Natural energy transfer pathways in proteins:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Photosynthetic systems:</strong> Chlorophyll → carotenoids → flavins</li>
+                                        <li><strong>Respiratory chains:</strong> Aromatic residues → FAD in complex I/II</li>
+                                        <li><strong>DNA repair enzymes:</strong> Tryptophan → FAD in photolyases</li>
+                                        <li><strong>Redox signaling:</strong> Aromatic networks → NADH/NAD⁺ sensing</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Quantum Biological Implications</h3>
+                                    <p>Emerging evidence for quantum effects:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Long-range coherence:</strong> FAD shows coherent energy transfer over 30+ Å</li>
+                                        <li><strong>Vibronic coupling:</strong> Strong electron-vibrational interactions</li>
+                                        <li><strong>Environment-assisted transport:</strong> Protein matrix facilitates quantum transport</li>
+                                        <li><strong>Biological optimization:</strong> Evolutionary pressure for efficient energy networks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-line"></i> Comparative Analysis</h2>
+                            
+                            <div class="chart-container">
+                                <canvas id="cofactorChart"></canvas>
+                            </div>
+                            
+                            <div class="info-card">
+                                <h3>Key Differences</h3>
+                                <ul class="feature-list">
+                                    <li><strong>Spectral range:</strong> FAD absorbs visible light, NADH primarily UV</li>
+                                    <li><strong>Fluorescence intensity:</strong> FAD much stronger (higher quantum yield)</li>
+                                    <li><strong>Redox mechanism:</strong> FAD (stepwise), NADH (hydride transfer)</li>
+                                    <li><strong>Biological roles:</strong> FAD (catalytic), NADH (metabolic currency)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-microscope"></i> Research Applications</h3>
+                            <ul class="sidebar-list">
+                                <li>Enzyme kinetics studies</li>
+                                <li>Redox potential measurements</li>
+                                <li>FRET-based biosensors</li>
+                                <li>Metabolic flux analysis</li>
+                                <li>Quantum biology research</li>
+                                <li>Photobiology studies</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-database"></i> Key References</h3>
+                            <ul class="reference-list">
+                                <li>Massey, V. (2000). <em>Flavins and the Role of Active Oxygen</em></li>
+                                <li>Schafer, L. et al. (2022). NADH fluorescence in metabolism. <em>Nature Metabolism</em></li>
+                                <li>Chen, Y. et al. (2023). Quantum coherence in flavoproteins. <em>Science</em></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-link"></i> External Resources</h3>
+                            <ul class="sidebar-list">
+                                <li><a href="https://www.rcsb.org/ligand/FAD" target="_blank">RCSB PDB FAD</a></li>
+                                <li><a href="https://www.rcsb.org/ligand/NAD" target="_blank">RCSB PDB NAD</a></li>
+                                <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/FAD" target="_blank">PubChem FAD</a></li>
+                                <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/NADH" target="_blank">PubChem NADH</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>A comprehensive research resource for understanding the role of aromatic amino acids and cofactors in protein biophysics and quantum biology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tryptophan.html">Tryptophan</a></li>
+                        <li><a href="tyrosine.html">Tyrosine</a></li>
+                        <li><a href="phenylalanine.html">Phenylalanine</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="https://www.ncbi.nlm.nih.gov/books" target="_blank">NCBI Bookshelf</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cofactor Comparison Chart
+        const ctx = document.getElementById('cofactorChart').getContext('2d');
+        const cofactorChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Molecular Weight (Da)', 'Absorption λmax (nm)', 'Emission λmax (nm)', 'Quantum Yield', 'Redox Potential (V)'],
+                datasets: [{
+                    label: 'FAD',
+                    data: [785.6, 450, 525, 0.25, -0.219],
+                    backgroundColor: 'rgba(156, 39, 176, 0.8)',
+                    borderColor: 'rgba(156, 39, 176, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'NADH',
+                    data: [663.4, 340, 455, 0.015, -0.320],
+                    backgroundColor: 'rgba(76, 175, 80, 0.8)',
+                    borderColor: 'rgba(76, 175, 80, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'FAD vs NADH: Key Properties Comparison'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Value'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

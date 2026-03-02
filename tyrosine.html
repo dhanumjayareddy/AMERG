@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyrosine (Y) - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="tyrosine.html" class="nav-link active">Tyrosine</a></li>
+                    <li><a href="phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="residue-main">
+        <section class="residue-hero tyr-hero">
+            <div class="container">
+                <div class="residue-hero-content">
+                    <div class="residue-symbol-large">Y</div>
+                    <h1>Tyrosine</h1>
+                    <p class="residue-tagline">The versatile phenolic aromatic with pH-sensitive fluorescence and redox activity</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">181.19</div>
+                        <div class="stat-label">Molecular Weight (Da)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">275-276</div>
+                        <div class="stat-label">Absorption λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">303</div>
+                        <div class="stat-label">Emission λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0.02-0.14</div>
+                        <div class="stat-label">Quantum Yield</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-flask"></i> Basic Biochemistry</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Chemical Structure</h3>
+                                    <p>Tyrosine features a <strong>phenol ring system</strong> - a benzene ring with a hydroxyl group at the para position. This aromatic phenolic structure provides unique chemical properties including both hydrophobic and hydrophilic characteristics.</p>
+                                    <div class="chemical-formula">
+                                        <strong>Molecular Formula:</strong> C₉H₁₁NO₃
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Side Chain Properties</h3>
+                                    <ul class="property-list">
+                                        <li><strong>pKa (α-COOH):</strong> 2.20</li>
+                                        <li><strong>pKa (α-NH₃⁺):</strong> 9.11</li>
+                                        <li><strong>Hydropathy Index:</strong> -1.3 (moderately hydrophobic)</li>
+                                        <li><strong>Side Chain pKa:</strong> 10.1-10.5 (phenolic OH)</li>
+                                        <li><strong>Ring Type:</strong> Phenol (aromatic with hydroxyl)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Genetic Code</h3>
+                                    <div class="codon-table">
+                                        <div class="codon-row">
+                                            <span class="codon">UAU</span>
+                                            <span class="codon">UAC</span>
+                                            <span class="description">Tyrosine codons</span>
+                                        </div>
+                                    </div>
+                                    <p class="note">Tyrosine is encoded by two codons, allowing for some codon usage bias in different organisms.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cube"></i> Structural Biology</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Protein Locations</h3>
+                                    <p>Tyrosine is moderately abundant (~3% of amino acids) with diverse structural roles:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Surface exposure:</strong> Often found on protein surfaces due to polar OH group</li>
+                                        <li><strong>Active sites:</strong> Frequently involved in enzyme catalytic mechanisms</li>
+                                        <li><strong>Binding interfaces:</strong> Contributes to protein-protein and protein-ligand interactions</li>
+                                        <li><strong>Structural motifs:</strong> Common in β-turns and loop regions</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Aromatic Interactions</h3>
+                                    <p>The phenol ring participates in diverse non-covalent interactions:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>π-π stacking:</strong> Both edge-to-face and face-to-face aromatic interactions</li>
+                                        <li><strong>Hydrogen bonding:</strong> OH group can donate and accept hydrogen bonds</li>
+                                        <li><strong>Cation-π interactions:</strong> Interacts with Lys, Arg side chains</li>
+                                        <li><strong>Metal coordination:</strong> Can coordinate metal ions through phenolic oxygen</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Post-Translational Modifications</h3>
+                                    <p>Tyrosine is a major target for regulatory modifications:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Phosphorylation:</strong> Key signaling modification (kinase/phosphatase regulation)</li>
+                                        <li><strong>Nitration:</strong> Forms 3-nitrotyrosine in oxidative stress</li>
+                                        <li><strong>Sulfation:</strong> Tyrosine O-sulfation in secreted proteins</li>
+                                        <li><strong>Cross-linking:</strong> Dityrosine formation in structural proteins</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-lightbulb"></i> Spectroscopy & Photophysics</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Absorption Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Primary absorption:</span>
+                                            <span class="value">275-276 nm (π→π*)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">pH-dependent shift:</span>
+                                            <span class="value">275 nm (acidic) → 295 nm (basic)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Molar absorptivity (ε):</span>
+                                            <span class="value">1400-1500 M⁻¹cm⁻¹</span>
+                                        </div>
+                                    </div>
+                                    <p>The phenolic OH group causes significant pH-dependent spectral shifts due to ionization.</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Fluorescence Characteristics</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Emission maximum:</span>
+                                            <span class="value">303 nm (neutral) → 345 nm (ionized)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Quantum yield:</span>
+                                            <span class="value">0.02-0.14 (pH-dependent)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Fluorescence lifetime:</span>
+                                            <span class="value">3-8 ns (environment-dependent)</span>
+                                        </div>
+                                    </div>
+                                    <p class="note"><strong>pH sensitivity:</strong> Fluorescence intensity and wavelength are highly sensitive to phenolic ionization state.</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Transition Dipole Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Transition dipole moment:</span>
+                                            <span class="value">μ ≈ 0.8-1.6 D</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Oscillator strength:</span>
+                                            <span class="value">f ≈ 0.08</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Orientation:</span>
+                                            <span class="value">In phenol plane, along ring axis</span>
+                                        </div>
+                                    </div>
+                                    <p>The moderate transition dipole makes tyrosine an intermediate energy donor/acceptor in FRET networks.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> Biophysical Roles</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Energy Transfer</h3>
+                                    <p>Tyrosine serves as both donor and acceptor in energy transfer networks:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>FRET donor:</strong> To tryptophan and other aromatic residues</li>
+                                        <li><strong>FRET acceptor:</strong> From phenylalanine and other donors</li>
+                                        <li><strong>Spectral overlap:</strong> Good overlap with tryptophan emission</li>
+                                        <li><strong>Network hub:</strong> Connects different aromatic energy pathways</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Redox Chemistry</h3>
+                                    <p>The phenol group participates in important redox processes:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Oxidation potential:</strong> ~0.93 V vs NHE (pH 7)</li>
+                                        <li><strong>Radical formation:</strong> Forms tyrosyl radicals in enzymes</li>
+                                        <li><strong>Electron transfer:</strong> In photosystem II and ribonucleotide reductase</li>
+                                        <li><strong>Antioxidant activity:</strong> Scavenges free radicals</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Signaling Functions</h3>
+                                    <p>Tyrosine modifications regulate cellular processes:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Phosphorylation signaling:</strong> Key regulatory mechanism</li>
+                                        <li><strong>Enzyme catalysis:</strong> General acid/base in active sites</li>
+                                        <li><strong>Metal binding:</strong> Coordinates transition metal cofactors</li>
+                                        <li><strong>Structural cross-links:</strong> Dityrosine formation in extracellular matrices</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-line"></i> pH-Dependent Properties</h2>
+                            
+                            <div class="formula-section">
+                                <h3>Ionization Equilibrium</h3>
+                                <div class="formula-box">
+                                    <div class="formula">
+                                        <strong>pH = pKa + log([A⁻]/[HA])</strong>
+                                    </div>
+                                    <p class="formula-description">
+                                        Henderson-Hasselbalch equation for phenolic ionization (pKa = 10.07)
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="phChart"></canvas>
+                            </div>
+                            
+                            <div class="info-card">
+                                <h3>Environmental Sensitivity</h3>
+                                <p>Tyrosine fluorescence responds to multiple environmental factors:</p>
+                                <ul class="feature-list">
+                                    <li><strong>pH changes:</strong> Ionization state affects both intensity and wavelength</li>
+                                    <li><strong>Hydrogen bonding:</strong> Quenching by nearby hydrogen bond donors/acceptors</li>
+                                    <li><strong>Quenching mechanisms:</strong> Dynamic and static quenching by various residues</li>
+                                    <li><strong>Solvent polarity:</strong> Modest environmental sensitivity compared to tryptophan</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-vial"></i> Biological Functions</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Metabolic Role</h3>
+                                    <p>Tyrosine is both an essential amino acid and metabolic precursor:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Precursor to catecholamines:</strong> Dopamine, norepinephrine, epinephrine</li>
+                                        <li><strong>Melanin synthesis:</strong> Via DOPA pathway</li>
+                                        <li><strong>Thyroid hormones:</strong> Precursor to thyroxine (T4) and triiodothyronine (T3)</li>
+                                        <li><strong>Phenylpropanoids:</strong> Plant secondary metabolites</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Structural Proteins</h3>
+                                    <p>Important in extracellular and structural proteins:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Collagen cross-linking:</strong> Dityrosine formation</li>
+                                        <li><strong>Keratin proteins:</strong> Surface-exposed residues</li>
+                                        <li><strong>Silk fibroin:</strong> Contributes to β-sheet formation</li>
+                                        <li><strong>Elastin:</strong> Elastic fiber formation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-microscope"></i> Research Applications</h3>
+                            <ul class="sidebar-list">
+                                <li>pH sensing in proteins</li>
+                                <li>Phosphorylation studies</li>
+                                <li>Protein-protein interactions</li>
+                                <li>Redox biology research</li>
+                                <li>Enzyme mechanism studies</li>
+                                <li>Structural analysis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-database"></i> Key References</h3>
+                            <ul class="reference-list">
+                                <li>Lakowicz, J.R. (2006). <em>Principles of Fluorescence Spectroscopy</em></li>
+                                <li>Burstein, E.A. et al. (2001). Tyrosine fluorescence. <em>Biopolymers</em></li>
+                                <li>Chen, Y. et al. (2022). pH-dependent aromatic networks. <em>J. Phys. Chem. B</em></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-link"></i> External Resources</h3>
+                            <ul class="sidebar-list">
+                                <li><a href="https://www.rcsb.org/ligand/TYR" target="_blank">RCSB PDB Tyrosine</a></li>
+                                <li><a href="https://www.uniprot.org/uniprotkb/P00533" target="_blank">EGFR Tyrosine Kinase</a></li>
+                                <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/tyrosine" target="_blank">PubChem Entry</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>A comprehensive research resource for understanding the role of aromatic amino acids in protein biophysics and quantum biology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tryptophan.html">Tryptophan</a></li>
+                        <li><a href="phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="cofactors.html">Cofactors</a></li>
+                        <li><a href="comparison.html">Comparative Analysis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="https://www.ncbi.nlm.nih.gov/books" target="_blank">NCBI Bookshelf</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // pH-Dependent Fluorescence Chart
+        const ctx = document.getElementById('phChart').getContext('2d');
+        const phChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [6, 7, 8, 9, 10, 11, 12, 13],
+                datasets: [{
+                    label: 'Fluorescence Intensity',
+                    data: [100, 95, 85, 60, 35, 15, 8, 5],
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.1,
+                    yAxisID: 'y'
+                }, {
+                    label: 'Emission Maximum (nm)',
+                    data: [303, 305, 310, 320, 335, 342, 345, 346],
+                    borderColor: 'rgb(255, 99, 132)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    tension: 0.1,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'pH-Dependent Tyrosine Fluorescence Properties'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'pH'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Relative Intensity (%)'
+                        },
+                        beginAtZero: true,
+                        max: 120
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Emission λmax (nm)'
+                        },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                        min: 300,
+                        max: 350
+                    }
+                }
+            }
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

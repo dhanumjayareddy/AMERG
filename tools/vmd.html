@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VMD Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="vmd.html" class="nav-link active">VMD</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>VMD</h1>
+                    <p class="hero-subtitle">Visual Molecular Dynamics for Aromatic Systems</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why VMD?</h2>
+                    <p>Powerful visualization tool for analyzing molecular dynamics trajectories and aromatic residue interactions</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon vmd-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>3D Visualization</h3>
+                        <p>Interactive molecular graphics with advanced rendering</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon vmd-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Analysis Tools</h3>
+                        <p>Built-in analysis for distances, angles, and dynamics</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon vmd-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h3>Movie Creation</h3>
+                        <p>Create high-quality animations of aromatic dynamics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> Getting Started</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Installation and Setup</h3>
+                                <div class="step-by-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Download VMD</h4>
+                                        <p>Choose the right version for your system:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Ubuntu/Debian
+wget https://www.ks.uiuc.edu/Research/vmd/vmd-1.9.4/binaries/vmd-1.9.4.bin.LINUXAMD64-CUDA10-OpenGL.tar.gz
+tar xzf vmd-1.9.4.bin.LINUXAMD64-CUDA10-OpenGL.tar.gz
+cd vmd-1.9.4
+./configure
+cd src
+make install
+
+# macOS (with Homebrew)
+brew install vmd
+
+# Windows
+# Download installer from https://www.ks.uiuc.edu/Research/vmd/</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Pro Tip</h4>
+                                            <p>VMD requires OpenGL support. Ensure your graphics drivers are up to date for best performance.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-by-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Launch VMD</h4>
+                                        <p>Start VMD and load your protein:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Command line launch
+vmd protein_with_trp.pdb
+
+# GUI launch
+vmd
+
+# Load specific trajectory
+vmd protein.pdb trajectory.xtc</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Performance</h4>
+                                            <p>Use -dispdev text for remote connections without graphics.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cube"></i> Loading and Displaying Molecules</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Load Protein Structure</h3>
+                                <p>Import your aromatic protein system:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-tcl"># VMD Tcl console commands
+# Load PDB file
+mol new protein_with_trp.pdb type pdb
+
+# Load trajectory
+mol addfile trajectory.xtc type xtc first 0 last -1 step 1 waitfor all
+
+# Set display style
+mol modstyle 0 0 NewCartoon 0.300000 10.000000 4.100000 0
+
+# Color by secondary structure
+mol modcolor 0 1 Structure
+
+# Show aromatic residues specifically
+set aromatic [atomselect top "resname TRP TYR PHE"]
+$aromatic set beta 1
+mol color Beta
+mol representation Licorice 0.300000 12.000000 12.000000
+mol selection "beta 1"
+mol addrep top</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Selection Syntax</h4>
+                                    <p>VMD uses powerful selection syntax. Use "resname TRP" for tryptophan, "name CA" for alpha carbons.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Custom Aromatic Display</h3>
+                                <p>Highlight aromatic residues for energy transport analysis:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-tcl"># Create custom aromatic representation
+mol delrep 0 top
+
+# Protein backbone
+mol representation NewCartoon 0.3 10 4.1 0
+mol selection protein
+mol color Structure
+mol addrep top
+
+# Aromatic side chains
+mol representation Licorice 0.2 12 12
+mol selection "resname TRP TYR PHE and not name H"
+mol color Name
+mol addrep top
+
+# Tryptophan indole ring (special)
+mol representation Licorice 0.3 12 12
+mol selection "resname TRP and (name CG CD1 CD2 NE1 CE2 CZ2 CZ3 CH2)"
+mol color ColorID 1  ;  Red for tryptophan
+mol addrep top
+
+# Tyrosine phenol ring
+mol representation Licorice 0.3 12 12
+mol selection "resname TYR and (name CG CD1 CD2 CE1 CE2 CZ OH)"
+mol color ColorID 7  ;  Yellow for tyrosine
+mol addrep top
+
+# Phenylalanine phenyl ring
+mol representation Licorice 0.3 12 12
+mol selection "resname PHE and (name CG CD1 CD2 CE1 CE2 CZ)"
+mol color ColorID 4  ;  Blue for phenylalanine
+mol addrep top</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-bar"></i> Analysis of Aromatic Interactions</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Distance Measurements</h3>
+                                <p>Track aromatic-aromatic distances for FRET analysis:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-tcl"># Measure center of mass distances between aromatics
+proc aromatic_distance {frame} {
+    # Get aromatic residues
+    set trp [atomselect top "resname TRP and name CA" frame $frame]
+    set tyr [atomselect top "resname TYR and name CA" frame $frame]
+    set phe [atomselect top "resname PHE and name CA" frame $frame]
+    
+    # Calculate distances
+    set trp_com [measure center $trp]
+    set tyr_com [measure center $tyr]
+    set phe_com [measure center $phe]
+    
+    set trp_tyr_dist [vecdist $trp_com $tyr_com]
+    set trp_phe_dist [vecdist $trp_com $phe_com]
+    set tyr_phe_dist [vecdist $tyr_com $phe_com]
+    
+    # Print results
+    puts "Frame $frame: Trp-Tyr = $trp_tyr_dist Å, Trp-Phe = $trp_phe_dist Å, Tyr-Phe = $tyr_phe_dist Å"
+    
+    # Clean up
+    $trp delete
+    $tyr delete
+    $phe delete
+}
+
+# Analyze all frames
+set numframes [molinfo top get numframes]
+for {set i 0} {$i < $numframes} {incr i} {
+    aromatic_distance $i
+}</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> FRET Analysis</h4>
+                                    <p>Use distance data to calculate FRET efficiency: E = 1/(1 + (r/R₀)⁶)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Stacking Analysis</h3>
+                                <p>Analyze π-π stacking interactions:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-tcl"># Check for aromatic stacking
+proc check_stacking {frame} {
+    # Get aromatic ring atoms
+    set trp_ring [atomselect top "resname TRP and (name CG CD1 CD2 NE1 CE2 CZ2 CZ3 CH2)" frame $frame]
+    set tyr_ring [atomselect top "resname TYR and (name CG CD1 CD2 CE1 CE2 CZ)" frame $frame]
+    
+    # Calculate ring planes
+    set trp_plane [measure fit $trp_ring $trp_ring]
+    set tyr_plane [measure fit $tyr_ring $tyr_ring]
+    
+    # Calculate angle between planes
+    set angle [measure angle $trp_plane $tyr_plane]
+    
+    # Check distance between ring centers
+    set trp_center [measure center $trp_ring]
+    set tyr_center [measure center $tyr_ring]
+    set center_dist [vecdist $trp_center $tyr_center]
+    
+    # Stacking criteria: angle < 30°, distance 3.5-5.0 Å
+    if {$angle < 30 && $center_dist > 3.5 && $center_dist < 5.0} {
+        puts "Frame $frame: Stacking detected! Angle = $angle°, Distance = $center_dist Å"
+    }
+    
+    $trp_ring delete
+    $tyr_ring delete
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-film"></i> Creating Movies</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Setup Animation</h3>
+                                <p>Create smooth animations of aromatic dynamics:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-tcl"># Animation setup
+animate style Loop
+animate speed 1.0
+
+# Set up camera for good view
+rotate x by 30
+rotate y by 45
+scale by 1.2
+
+# Display settings for movie
+display depthcue off
+display projection orthographic
+display rendermode GLSL
+display backgroundgradient on
+display bggradient top 0.2 0.2 0.3
+display bggradient bottom 0.8 0.8 0.9</code></pre>
+                                </div>
+                                
+                                <div class="tutorial-section">
+                                    <h3>Render Movie</h3>
+                                    <p>Export high-quality animation:</p>
+                                    <div class="code-block">
+                                        <pre><code class="language-tcl"># Create movie frames
+set numframes [molinfo top get numframes]
+for {set i 0} {$i < $numframes} {incr i} {
+    animate goto $i
+    
+    # Update any dynamic selections
+    aromatic_distance $i
+    
+    # Render frame
+    render snapshot aromatic_frame_[format "%04d" $i].tga
+}
+
+# Create movie (external command)
+# Using ffmpeg:
+ffmpeg -framerate 30 -i aromatic_frame_%04d.tga -c:v libx264 -pix_fmt yuv420p aromatic_dynamics.mp4
+
+# Using ImageMagick:
+convert aromatic_frame_*.tga aromatic_dynamics.gif</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-keyboard"></i> Essential VMD Commands</h3>
+                            <div class="command-list">
+                                <div class="command-item">
+                                    <code>mol new</code>
+                                    <span>Load new molecule</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>mol addfile</code>
+                                    <span>Add trajectory</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>mol representation</code>
+                                    <span>Set display style</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>mol selection</code>
+                                    <span>Atom selection</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>mol color</code>
+                                    <span>Color scheme</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>measure distance</code>
+                                    <span>Distance measurement</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>measure angle</code>
+                                    <span>Angle measurement</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>measure center</code>
+                                    <span>Center of mass</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-palette"></i> Color Schemes for Aromatics</h3>
+                            <div class="color-schemes">
+                                <div class="color-scheme">
+                                    <div class="color-preview" style="background: linear-gradient(90deg, #FF6B6B, #4ECDC4);"></div>
+                                    <h4>Energy Transfer</h4>
+                                    <p>Red (donor) to Cyan (acceptor)</p>
+                                </div>
+                                <div class="color-scheme">
+                                    <div class="color-preview" style="background: linear-gradient(90deg, #FFD93D, #6BCF7F);"></div>
+                                    <h4>Residue Types</h4>
+                                    <p>Yellow (Trp) to Green (Tyr/Phe)</p>
+                                </div>
+                                <div class="color-scheme">
+                                    <div class="color-preview" style="background: linear-gradient(90deg, #A8E6CF, #FFD3B6);"></div>
+                                    <h4>Distance Mapping</h4>
+                                    <p>Green (close) to Orange (far)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Common Issues</h3>
+                            <ul class="issues-list">
+                                <li><strong>Performance:</strong> Reduce atom count for large trajectories</li>
+                                <li><strong>Graphics:</strong> Update OpenGL drivers for smooth rendering</li>
+                                <li><strong>Memory:</strong> Use stride parameter for long trajectories</li>
+                                <li><strong>Selections:</strong> Check syntax with "num atoms" command</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on VMD projects for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Aromatic Network Visualization</h3>
+                        <p>Create dynamic visualization of aromatic residue networks</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Load protein with multiple aromatics</div>
+                            <div class="step">2. Create custom representations</div>
+                            <div class="step">3. Measure inter-aromatic distances</div>
+                            <div class="step">4. Color by distance/energy</div>
+                            <div class="step">5. Create network animation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: FRET Dynamics</h3>
+                        <p>Visualize energy transfer between aromatic residues</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Identify donor-acceptor pairs</div>
+                            <div class="step">2. Calculate distances over time</div>
+                            <div class="step">3. Map FRET efficiency</div>
+                            <div class="step">4. Create efficiency heatmap</div>
+                            <div class="step">5. Render energy transfer movie</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Stacking Analysis</h3>
+                        <p>Analyze π-π stacking interactions in proteins</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Detect aromatic ring planes</div>
+                            <div class="step">2. Calculate stacking angles</div>
+                            <div class="step">3. Identify stacking events</div>
+                            <div class="step">4. Visualize stacking dynamics</div>
+                            <div class="step">5. Generate stacking timeline</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Visual molecular dynamics tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="gromacs.html">GROMACS</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="https://www.ks.uiuc.edu/Research/vmd/" target="_blank">VMD Official Site</a></li>
+                        <li><a href="https://www.ks.uiuc.edu/Research/vmd/current/ug/" target="_blank">User Guide</a></li>
+                        <li><a href="https://www.ks.uiuc.edu/Research/vmd/tutorials/" target="_blank">Tutorials</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

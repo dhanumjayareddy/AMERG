@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiwfn Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="multiwfn.html" class="nav-link active">Multiwfn</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Multiwfn</h1>
+                    <p class="hero-subtitle">Wave Function Analysis for Aromatic Systems</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Multiwfn?</h2>
+                    <p>Comprehensive wave function analysis toolkit for electronic structure and aromaticity studies</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon multiwfn-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <h3>Wave Function Analysis</h3>
+                        <p>Deep analysis of electronic structure</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon multiwfn-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h3>Aromaticity Indices</h3>
+                        <p>NICS, HOMA, and aromaticity metrics</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon multiwfn-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Charge Analysis</h3>
+                        <p>Mulliken, NBO, and Hirshfeld charges</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> Getting Started</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Installation and Setup</h3>
+                                <div class="step-by-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Download Multiwfn</h4>
+                                        <p>Get the latest version from the official website:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Download Multiwfn
+wget http://multiwfn.codeplex.com/downloads/get/894734/Multiwfn_3.8_source.zip
+unzip Multiwfn_3.8_source.zip
+cd Multiwfn_3.8_source
+
+# Compile (Linux/macOS)
+make
+
+# Windows
+# Download pre-compiled executable
+
+# Add to PATH
+echo 'export PATH=$PATH:/path/to/Multiwfn_3.8_source' >> ~/.bashrc
+source ~/.bashrc</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Dependencies</h4>
+                                            <p>Multiwfn requires Fortran compiler. Install gfortran for Linux/macOS.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-by-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Basic Usage</h4>
+                                        <p>Launch Multiwfn and load wave function:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Launch Multiwfn
+Multiwfn
+
+# Load wave function file
+# Supported formats: .fch, .molden, .wfn, .wfx
+# Example: Load Gaussian checkpoint file
+1  # Input file
+tryptophan.fch  # File name
+
+# Main menu appears
+# 0  Return
+# 1  Show basic information of the system
+# 2  Output atomic coordinates
+# 3  Output basis functions
+# 4  Population analysis
+# 5  Charge analysis
+# 6  Orbital analysis
+# 7  Topology analysis
+# 8  Electron density analysis
+# 9  Electrostatic potential analysis
+# 10  Aromaticity analysis
+# 11  NBO analysis
+# 12  Bond order analysis
+# 13  Energy decomposition analysis
+# 14  Excited state analysis
+# 15  Other analyses</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> File Formats</h4>
+                                            <p>Use .fch (Gaussian), .molden (Gaussian/ORCA), or .wfn files for best compatibility.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-ring"></i> Aromaticity Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>NICS Calculations</h3>
+                                <p>Nucleus Independent Chemical Shift for aromaticity:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># After loading wave function
+10  # Aromaticity analysis
+1   # NICS calculation
+# Select atoms for ring center
+# For tryptophan indole ring
+# Select atoms: CG, CD1, CD2, NE1, CE2, CZ2, CZ3, CH2
+# Input coordinates for ring center (0, 0, 0) for centroid
+# Or specify distance above ring plane (1.0 Å)
+
+# NICS(0) - in plane
+# NICS(1) - 1 Å above plane
+# Results show aromaticity (negative values = aromatic)</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> NICS Interpretation</h4>
+                                    <p>NICS(0) < -10 ppm: Strongly aromatic. NICS(1) < -8 ppm: Aromatic ring currents.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>HOMA Index</h3>
+                                <p>Harmonic Oscillator Model of Aromaticity:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Calculate HOMA for aromatic rings
+10  # Aromaticity analysis
+2   # HOMA calculation
+# Select ring atoms
+# For phenylalanine phenyl ring
+# Select: CG, CD1, CD2, CE1, CE2, CZ
+
+# HOMA = 1.0 for perfect aromaticity
+# HOMA = 0.0 for non-aromatic
+# Typical values:
+# Benzene: 0.95-1.00
+# Phenylalanine: 0.85-0.95
+# Tyrosine: 0.80-0.90
+# Tryptophan indole: 0.75-0.85</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>ELF and LOL Analysis</h3>
+                                <p>Electron Localization Function for aromaticity:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># ELF analysis
+8   # Electron density analysis
+4   # ELF calculation
+# Generate ELF grid
+# Visualize with VMD or Multiwfn plotting
+
+# LOL analysis
+8   # Electron density analysis
+5   # LOL calculation
+# LOL > 0.5 indicates localized electrons
+# LOL < 0.5 indicates delocalized electrons (aromatic)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> Charge and Orbital Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Population Analysis</h3>
+                                <p>Calculate atomic charges and populations:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Mulliken population analysis
+4   # Population analysis
+1   # Mulliken analysis
+# Results: Atomic charges and populations
+# Useful for identifying charge transfer
+
+# Löwdin population analysis
+4   # Population analysis
+2   # Löwdin analysis
+
+# Natural Population Analysis (NPA)
+4   # Population analysis
+3   # NPA analysis
+
+# Hirshfeld charges
+4   # Population analysis
+4   # Hirshfeld analysis
+
+# CM5 charges
+4   # Population analysis
+5   # CM5 charges</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Charge Comparison</h4>
+                                    <p>Compare different charge methods. Mulliken is basis-set dependent, NPA is more reliable.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Frontier Orbital Analysis</h3>
+                                <p>Analyze HOMO/LUMO for energy transport:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Orbital analysis
+6   # Orbital analysis
+1   # Show orbital information
+# View orbital energies and compositions
+
+# HOMO-LUMO gap
+6   # Orbital analysis
+2   # Output orbital energies
+# Calculate gap: E(LUMO) - E(HOMO)
+
+# Orbital composition
+6   # Orbital analysis
+3   # Orbital composition analysis
+# Select HOMO and LUMO
+# Shows atomic contributions
+
+# Visualize orbitals
+6   # Orbital analysis
+4   # Generate cube files
+# Select orbitals to visualize
+# Use VMD or GaussView for visualization</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-bar"></i> Advanced Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Excited State Analysis</h3>
+                                <p>Analyze TD-DFT excited states:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># Load excited state wave function
+# Use TD-DFT checkpoint file
+Multiwfn tryptophan_tddft.fch
+
+# Excited state analysis
+14  # Excited state analysis
+1   # Show excited state information
+# View excitation energies and oscillator strengths
+
+# Transition density matrix
+14  # Excited state analysis
+2   # Transition density analysis
+# Select excited state
+# Generate transition density cube
+
+# Natural transition orbitals (NTOs)
+14  # Excited state analysis
+3   # NTO analysis
+# Shows hole and electron distributions
+# Useful for charge transfer characterization</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Energy Decomposition Analysis</h3>
+                                <p>Analyze interaction energies:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-bash"># EDA for aromatic dimers
+13  # Energy decomposition analysis
+1   # SAPT analysis
+# Requires monomer wave functions
+# Decomposes interaction into:
+# - Electrostatic
+# - Exchange
+# - Induction
+# - Dispersion
+
+# ALMO-EDA
+13  # Energy decomposition analysis
+2   # ALMO-EDA
+# Absolutely localized molecular orbitals
+# Good for charge transfer analysis</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-list"></i> Multiwfn Menu Structure</h3>
+                            <div class="menu-structure">
+                                <div class="menu-category">
+                                    <h4>Basic Analysis (1-3)</h4>
+                                    <ul>
+                                        <li>System information</li>
+                                        <li>Atomic coordinates</li>
+                                        <li>Basis functions</li>
+                                    </ul>
+                                </div>
+                                <div class="menu-category">
+                                    <h4>Population (4-5)</h4>
+                                    <ul>
+                                        <li>Mulliken, Löwdin, NPA</li>
+                                        <li>Hirshfeld, CM5 charges</li>
+                                    </ul>
+                                </div>
+                                <div class="menu-category">
+                                    <h4>Orbitals (6)</h4>
+                                    <ul>
+                                        <li>Orbital energies</li>
+                                        <li>Composition analysis</li>
+                                        <li>Cube file generation</li>
+                                    </ul>
+                                </div>
+                                <div class="menu-category">
+                                    <h4>Aromaticity (10)</h4>
+                                    <ul>
+                                        <li>NICS calculations</li>
+                                        <li>HOMA index</li>
+                                        <li>ELF/LOL analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-ring"></i> Aromaticity Indices</h3>
+                            <div class="aromaticity-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Index</th>
+                                            <th>Range</th>
+                                            <th>Interpretation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>NICS(0)</td>
+                                            <td>-10 to -30 ppm</td>
+                                            <td>Aromatic</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NICS(1)</td>
+                                            <td>-8 to -20 ppm</td>
+                                            <td>Aromatic</td>
+                                        </tr>
+                                        <tr>
+                                            <td>HOMA</td>
+                                            <td>0.8 to 1.0</td>
+                                            <td>Aromatic</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ELF</td>
+                                            <td>0.5-0.8 (ring)</td>
+                                            <td>Delocalized</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Common Issues</h3>
+                            <ul class="issues-list">
+                                <li><strong>File Format:</strong> Ensure correct wave function format (.fch, .molden)</li>
+                                <li><strong>Basis Set:</strong> Use consistent basis sets for comparison</li>
+                                <li><strong>Memory:</strong> Large systems may need more RAM</li>
+                                <li><strong>Convergence:</strong> Check SCF convergence in original calculation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on Multiwfn projects for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Aromaticity Mapping</h3>
+                        <p>Calculate aromaticity indices for all aromatic residues</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Generate wave functions for each residue</div>
+                            <div class="step">2. Calculate NICS(0) and NICS(1)</div>
+                            <div class="step">3. Compute HOMA indices</div>
+                            <div class="step">4. Generate ELF maps</div>
+                            <div class="step">5. Compare aromaticity trends</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: Charge Transfer Analysis</h3>
+                        <p>Study charge transfer in aromatic dimers</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Build aromatic dimer systems</div>
+                            <div class="step">2. Calculate ground state charges</div>
+                            <div class="step">3. Analyze excited state charge redistribution</div>
+                            <div class="step">4. Generate NTO visualizations</div>
+                            <div class="step">5. Quantify charge transfer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Energy Decomposition</h3>
+                        <p>Analyze aromatic-aromatic interactions</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Prepare monomer wave functions</div>
+                            <div class="step">2. Perform SAPT analysis</div>
+                            <div class="step">3. Decompose interaction energy</div>
+                            <div class="step">4. Study distance dependence</div>
+                            <div class="step">5. Compare stacking geometries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Wave function analysis tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="gromacs.html">GROMACS</a></li>
+                        <li><a href="vmd.html">VMD</a></li>
+                        <li><a href="orca.html">ORCA</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="http://multiwfn.codeplex.com/" target="_blank">Multiwfn Website</a></li>
+                        <li><a href="http://multiwfn.codeplex.com/documentation" target="_blank">Manual</a></li>
+                        <li><a href="http://multiwfn.codeplex.com/examples" target="_blank">Examples</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

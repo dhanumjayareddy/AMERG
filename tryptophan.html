@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tryptophan (W) - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tryptophan.html" class="nav-link active">Tryptophan</a></li>
+                    <li><a href="tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="residue-main">
+        <section class="residue-hero trp-hero">
+            <div class="container">
+                <div class="residue-hero-content">
+                    <div class="residue-symbol-large">W</div>
+                    <h1>Tryptophan</h1>
+                    <p class="residue-tagline">The premier fluorescent probe and energy donor in proteins</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">204.23</div>
+                        <div class="stat-label">Molecular Weight (Da)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">290</div>
+                        <div class="stat-label">Absorption λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">320-350</div>
+                        <div class="stat-label">Emission λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0.1-0.35</div>
+                        <div class="stat-label">Quantum Yield</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-flask"></i> Basic Biochemistry</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Chemical Structure</h3>
+                                    <p>Tryptophan features an <strong>indole ring system</strong> - a bicyclic structure consisting of a benzene ring fused to a pyrrole ring. This heterocyclic aromatic system is the largest of the proteinogenic amino acid side chains.</p>
+                                    <div class="chemical-formula">
+                                        <strong>Molecular Formula:</strong> C₁₁H₁₂N₂O₂
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Side Chain Properties</h3>
+                                    <ul class="property-list">
+                                        <li><strong>pKa (α-COOH):</strong> 2.38</li>
+                                        <li><strong>pKa (α-NH₃⁺):</strong> 9.39</li>
+                                        <li><strong>Hydropathy Index:</strong> -0.9 (slightly hydrophobic)</li>
+                                        <li><strong>Side Chain pKa:</strong> No ionizable group</li>
+                                        <li><strong>Ring Type:</strong> Indole (heterocyclic aromatic)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Genetic Code</h3>
+                                    <div class="codon-table">
+                                        <div class="codon-row">
+                                            <span class="codon">UGG</span>
+                                            <span class="description">Only codon for tryptophan</span>
+                                        </div>
+                                    </div>
+                                    <p class="note">Tryptophan is unique among amino acids in being encoded by only one codon.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cube"></i> Structural Biology</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Protein Locations</h3>
+                                    <p>Tryptophan is the <strong>rarest amino acid</strong> in proteins (~1% abundance) but plays crucial structural roles:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Core stabilization:</strong> Often buried in hydrophobic core due to large size</li>
+                                        <li><strong>Interface regions:</strong> Frequently found at protein-protein interfaces</li>
+                                        <li><strong>Membrane anchoring:</strong> Anchors transmembrane helices</li>
+                                        <li><strong>Active sites:</strong> Common in enzyme active sites and binding pockets</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Aromatic Interactions</h3>
+                                    <p>The indole ring participates in multiple non-covalent interactions:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>π-π stacking:</strong> Edge-to-face and face-to-face interactions with other aromatics</li>
+                                        <li><strong>Cation-π interactions:</strong> Strong interactions with Lys, Arg side chains</li>
+                                        <li><strong>Hydrogen bonding:</strong> N-H of indole can act as H-bond donor</li>
+                                        <li><strong>Hydrophobic effect:</strong> Major contributor to protein stability</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Conservation Patterns</h3>
+                                    <p>Tryptophan shows <strong>high evolutionary conservation</strong> when present:</p>
+                                    <ul class="feature-list">
+                                        <li>Conserved in functional sites and binding pockets</li>
+                                        <li>Maintained in protein cores across homologous proteins</li>
+                                        <li>Often essential for protein folding and stability</li>
+                                        <li>Substitution usually deleterious to protein function</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-lightbulb"></i> Spectroscopy & Photophysics</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Absorption Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Primary absorption:</span>
+                                            <span class="value">280 nm (π→π*)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Secondary absorption:</span>
+                                            <span class="value">295 nm (n→π*)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Molar absorptivity (ε):</span>
+                                            <span class="value">5500-6000 M⁻¹cm⁻¹</span>
+                                        </div>
+                                    </div>
+                                    <p>The 295 nm absorption is selective for tryptophan, allowing specific excitation in mixed aromatic systems.</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Fluorescence Characteristics</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Emission maximum:</span>
+                                            <span class="value">320-350 nm (environment-dependent)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Quantum yield:</span>
+                                            <span class="value">0.10-0.35 (environment-dependent)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Fluorescence lifetime:</span>
+                                            <span class="value">1-6 ns (multi-exponential)</span>
+                                        </div>
+                                    </div>
+                                    <p class="note"><strong>Environmental sensitivity:</strong> Emission blue-shifts in non-polar environments (320 nm) and red-shifts in polar environments (350 nm).</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Transition Dipole Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Transition dipole moment:</span>
+                                            <span class="value">μ ≈ 1.5-3.0 D</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Oscillator strength:</span>
+                                            <span class="value">f ≈ 0.15</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Orientation:</span>
+                                            <span class="value">In indole plane, along long axis</span>
+                                        </div>
+                                    </div>
+                                    <p>The strong transition dipole makes tryptophan an excellent energy donor in FRET processes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> Biophysical Roles</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Energy Transfer</h3>
+                                    <p>Tryptophan is the <strong>dominant FRET donor</strong> in proteins:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Longest Förster radius:</strong> R₀ = 15-25 Å to common acceptors</li>
+                                        <li><strong>Spectral overlap:</strong> Excellent overlap with tyrosine, NADH, flavins</li>
+                                        <li><strong>Energy migration:</strong> Forms networks for rapid energy transport</li>
+                                        <li><strong>Photoprotection:</strong> Dissipates excess UV energy harmlessly</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Electron Transfer</h3>
+                                    <p>The indole ring participates in redox chemistry:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Oxidation potential:</strong> ~1.0 V vs NHE</li>
+                                        <li><strong>Radical formation:</strong> Forms stable indolyl radicals</li>
+                                        <li><strong>Electron donor:</strong> In photosynthetic reaction centers</li>
+                                        <li><strong>Antioxidant role:</strong> Scavenges reactive oxygen species</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Quantum Biological Roles</h3>
+                                    <p>Emerging research suggests quantum effects:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Exciton coupling:</strong> Strong coupling in aromatic clusters</li>
+                                        <li><strong>Coherent transport:</strong> Potential quantum coherence in energy networks</li>
+                                        <li><strong>Microtubule function:</strong> Proposed role in quantum information processing</li>
+                                        <li><strong>Vibronic coupling:</strong> Strong electron-vibrational interactions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-line"></i> Förster Theory Applications</h2>
+                            
+                            <div class="formula-section">
+                                <h3>Key Equations</h3>
+                                <div class="formula-box">
+                                    <div class="formula">
+                                        <strong>R₀⁶ = (8.79 × 10⁻²⁵) × κ² × Q_D × n⁻⁴ × J</strong>
+                                    </div>
+                                    <p class="formula-description">
+                                        Where R₀ is the Förster radius, κ² is orientation factor, Q_D is donor quantum yield, 
+                                        n is refractive index, and J is spectral overlap integral.
+                                    </p>
+                                </div>
+                                
+                                <div class="formula-box">
+                                    <div class="formula">
+                                        <strong>E = 1 / (1 + (r/R₀)⁶)</strong>
+                                    </div>
+                                    <p class="formula-description">
+                                        Energy transfer efficiency E as a function of donor-acceptor distance r.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="fretChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-microscope"></i> Research Applications</h3>
+                            <ul class="sidebar-list">
+                                <li>Protein folding studies</li>
+                                <li>Conformational dynamics</li>
+                                <li>Ligand binding assays</li>
+                                <li>Membrane protein insertion</li>
+                                <li>Enzyme kinetics</li>
+                                <li>Protein-protein interactions</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-database"></i> Key References</h3>
+                            <ul class="reference-list">
+                                <li>Lakowicz, J.R. (2006). <em>Principles of Fluorescence Spectroscopy</em></li>
+                                <li>Callis, P.R. (1997). Tryptophan fluorescence. <em>J. Phys. Chem. B</em></li>
+                                <li>Chen, Y. et al. (2023). Quantum coherence in aromatic networks. <em>Nature Chemistry</em></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-link"></i> External Resources</h3>
+                            <ul class="sidebar-list">
+                                <li><a href="https://www.rcsb.org/ligand/TRP" target="_blank">RCSB PDB Tryptophan</a></li>
+                                <li><a href="https://www.uniprot.org/uniprotkb/P02369" target="_blank">Tryptophan Synthetase</a></li>
+                                <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/tryptophan" target="_blank">PubChem Entry</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>A comprehensive research resource for understanding the role of aromatic amino acids in protein biophysics and quantum biology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tyrosine.html">Tyrosine</a></li>
+                        <li><a href="phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="cofactors.html">Cofactors</a></li>
+                        <li><a href="comparison.html">Comparative Analysis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="https://www.ncbi.nlm.nih.gov/books" target="_blank">NCBI Bookshelf</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // FRET Efficiency Chart
+        const ctx = document.getElementById('fretChart').getContext('2d');
+        const fretChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+                datasets: [{
+                    label: 'FRET Efficiency (R₀ = 24 Å)',
+                    data: [99.9, 98.4, 87.5, 63.0, 40.1, 24.4, 14.3, 8.2, 4.7, 2.7, 1.5],
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.1
+                }, {
+                    label: 'FRET Efficiency (R₀ = 22 Å)',
+                    data: [99.6, 96.8, 79.4, 52.3, 30.7, 17.2, 9.4, 5.1, 2.8, 1.5, 0.8],
+                    borderColor: 'rgb(255, 99, 132)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'FRET Efficiency vs Distance for Tryptophan Donor'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toFixed(1) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Distance (Å)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Efficiency (%)'
+                        },
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

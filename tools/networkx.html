@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetworkX Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="networkx.html" class="nav-link active">NetworkX</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>NetworkX</h1>
+                    <p class="hero-subtitle">Graph Theory for Aromatic Energy Networks</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why NetworkX?</h2>
+                    <p>Powerful Python library for creating, manipulating, and analyzing complex networks of aromatic residues</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon network-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>Network Analysis</h3>
+                        <p>Build and analyze aromatic energy transport networks</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon network-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Graph Algorithms</h3>
+                        <p>Shortest paths, centrality, and clustering</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon network-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Visualization</h3>
+                        <p>Create beautiful network visualizations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> Getting Started</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Installation and Setup</h3>
+                                <div class="step-by-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Install NetworkX and Dependencies</h4>
+                                        <p>Set up the complete network analysis environment:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Install NetworkX
+pip install networkx
+
+# Install visualization dependencies
+pip install matplotlib seaborn plotly
+
+# Install scientific computing packages
+pip install numpy scipy pandas
+
+# For interactive visualizations
+pip install jupyter notebook
+
+# Verify installation
+python -c "import networkx as nx; print(f'NetworkX version: {nx.__version__}')"</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Jupyter Notebook</h4>
+                                            <p>Use Jupyter notebooks for interactive network analysis and visualization.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-by-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Basic Network Creation</h4>
+                                        <p>Create your first aromatic energy network:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-python">import networkx as nx
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Create a graph for aromatic residues
+G = nx.Graph()
+
+# Add nodes (aromatic residues)
+aromatic_residues = [
+    ('TRP45', {'type': 'tryptophan', 'position': (0, 0)}),
+    ('TYR67', {'type': 'tyrosine', 'position': (5, 2)}),
+    ('PHE89', {'type': 'phenylalanine', 'position': (3, 6)}),
+    ('TRP123', {'type': 'tryptophan', 'position': (8, 4)}),
+    ('TYR156', {'type': 'tyrosine', 'position': (6, 8)}),
+]
+
+G.add_nodes_from(aromatic_residues)
+
+# Add edges (FRET connections)
+fret_edges = [
+    ('TRP45', 'TYR67', {'distance': 12.5, 'efficiency': 0.45}),
+    ('TRP45', 'PHE89', {'distance': 18.2, 'efficiency': 0.12}),
+    ('TYR67', 'PHE89', {'distance': 14.8, 'efficiency': 0.28}),
+    ('PHE89', 'TRP123', {'distance': 16.3, 'efficiency': 0.19}),
+    ('TRP123', 'TYR156', {'distance': 11.7, 'efficiency': 0.52}),
+    ('TYR67', 'TRP123', {'distance': 22.1, 'efficiency': 0.05}),
+]
+
+G.add_edges_from(fret_edges)
+
+# Basic network information
+print(f"Number of nodes: {G.number_of_nodes()}")
+print(f"Number of edges: {G.number_of_edges()}")
+print(f"Is connected: {nx.is_connected(G)}")
+
+# Visualize the network
+pos = nx.get_node_attributes(G, 'position')
+node_colors = ['red' if G.nodes[node]['type'] == 'tryptophan' 
+               else 'yellow' if G.nodes[node]['type'] == 'tyrosine' 
+               else 'blue' for node in G.nodes()]
+
+plt.figure(figsize=(10, 8))
+nx.draw(G, pos, with_labels=True, node_color=node_colors, 
+        node_size=800, font_size=10, font_weight='bold')
+plt.title("Aromatic Residue FRET Network")
+plt.show()</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Node Attributes</h4>
+                                            <p>Store residue properties as node attributes for rich analysis and visualization.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> FRET Network Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Calculate FRET Efficiencies</h3>
+                                <p>Build energy transfer efficiency networks:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import numpy as np
+
+def calculate_fret_efficiency(distance, R0):
+    """Calculate FRET efficiency from distance and Förster radius"""
+    return 1.0 / (1.0 + (distance / R0) ** 6)
+
+def build_fret_network(residues, distances, R0_dict):
+    """Build FRET network from residue data"""
+    G = nx.Graph()
+    
+    # Add nodes with residue information
+    for i, residue in enumerate(residues):
+        G.add_node(residue, 
+                  index=i,
+                  type=residue[:3],  # TRP, TYR, PHE
+                  position=(i % 3, i // 3))  # Simple layout
+    
+    # Add edges with FRET efficiencies
+    for i in range(len(residues)):
+        for j in range(i + 1, len(residues)):
+            dist = distances[i][j]
+            
+            # Get appropriate R0 based on donor-acceptor pair
+            donor_type = residues[i][:3]
+            acceptor_type = residues[j][:3]
+            pair_key = f"{donor_type}-{acceptor_type}"
+            R0 = R0_dict.get(pair_key, 25.0)  # Default R0 = 25Å
+            
+            efficiency = calculate_fret_efficiency(dist, R0)
+            
+            if efficiency > 0.01:  # Only include significant transfers
+                G.add_edge(residues[i], residues[j], 
+                          distance=dist, 
+                          efficiency=efficiency,
+                          R0=R0)
+    
+    return G
+
+# Example data
+residues = ['TRP45', 'TYR67', 'PHE89', 'TRP123', 'TYR156']
+distances = np.array([
+    [0.0, 12.5, 18.2, 25.1, 30.2],
+    [12.5, 0.0, 14.8, 22.1, 28.5],
+    [18.2, 14.8, 0.0, 16.3, 24.7],
+    [25.1, 22.1, 16.3, 0.0, 11.7],
+    [30.2, 28.5, 24.7, 11.7, 0.0]
+])
+
+# Förster radii for different pairs (in Angstroms)
+R0_dict = {
+    'TRP-TYR': 28.0,
+    'TRP-PHE': 24.5,
+    'TYR-PHE': 22.0,
+    'TYR-TRP': 28.0,
+    'PHE-TRP': 24.5,
+    'PHE-TYR': 22.0
+}
+
+# Build network
+fret_network = build_fret_network(residues, distances, R0_dict)
+
+# Print network statistics
+print("FRET Network Analysis:")
+print(f"Total nodes: {fret_network.number_of_nodes()}")
+print(f"Total edges: {fret_network.number_of_edges()}")
+print(f"Network density: {nx.density(fret_network):.3f}")
+
+# Print edge information
+print("\nFRET Connections:")
+for edge in fret_network.edges(data=True):
+    donor, acceptor, data = edge
+    print(f"{donor} → {acceptor}: {data['efficiency']:.3f} efficiency "
+          f"({data['distance']:.1f} Å, R0={data['R0']:.1f} Å)")</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Distance Threshold</h4>
+                                    <p>Only include FRET connections with efficiency > 0.01 to focus on significant energy transfer pathways.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Network Centrality Analysis</h3>
+                                <p>Identify key aromatic residues in energy transport:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">def analyze_network_centrality(G):
+    """Analyze various centrality measures"""
+    centrality_measures = {}
+    
+    # Degree centrality (number of connections)
+    centrality_measures['degree'] = nx.degree_centrality(G)
+    
+    # Betweenness centrality (importance in pathways)
+    centrality_measures['betweenness'] = nx.betweenness_centrality(G)
+    
+    # Closeness centrality (average distance to others)
+    centrality_measures['closeness'] = nx.closeness_centrality(G)
+    
+    # Eigenvector centrality (influence)
+    centrality_measures['eigenvector'] = nx.eigenvector_centrality(G)
+    
+    # Weighted centralities (using FRET efficiency)
+    centrality_measures['weighted_degree'] = nx.degree_centrality(G, weight='efficiency')
+    centrality_measures['weighted_betweenness'] = nx.betweenness_centrality(G, weight='efficiency')
+    
+    return centrality_measures
+
+# Analyze the FRET network
+centralities = analyze_network_centrality(fret_network)
+
+# Create results table
+print("Network Centrality Analysis:")
+print("-" * 80)
+print(f"{'Residue':<10} {'Degree':<10} {'Betweenness':<12} {'Closeness':<12} {'Eigenvec':<10}")
+print("-" * 80)
+
+for node in fret_network.nodes():
+    print(f"{node:<10} "
+          f"{centralities['degree'][node]:<10.3f} "
+          f"{centralities['betweenness'][node]:<12.3f} "
+          f"{centralities['closeness'][node]:<12.3f} "
+          f"{centralities['eigenvector'][node]:<10.3f}")
+
+# Find most important residues
+print("\nMost Important Residues:")
+print(f"Highest degree: {max(centralities['degree'], key=centralities['degree'].get)}")
+print(f"Highest betweenness: {max(centralities['betweenness'], key=centralities['betweenness'].get)}")
+print(f"Highest closeness: {max(centralities['closeness'], key=centralities['closeness'].get)}")
+print(f"Highest eigenvector: {max(centralities['eigenvector'], key=centralities['eigenvector'].get)}")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-route"></i> Path Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Energy Transfer Pathways</h3>
+                                <p>Find optimal energy transfer routes:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">def find_energy_transfer_paths(G, source, target, max_paths=5):
+    """Find most efficient energy transfer paths"""
+    
+    # Create weighted graph (using efficiency as weight)
+    weighted_G = G.copy()
+    
+    # Convert efficiency to cost (higher efficiency = lower cost)
+    for u, v, data in weighted_G.edges(data=True):
+        data['weight'] = 1.0 / (data['efficiency'] + 1e-6)
+    
+    # Find shortest paths (most efficient)
+    try:
+        shortest_path = nx.shortest_path(weighted_G, source, target, weight='weight')
+        path_efficiency = calculate_path_efficiency(G, shortest_path)
+        
+        print(f"Most efficient path: {' → '.join(shortest_path)}")
+        print(f"Path efficiency: {path_efficiency:.3f}")
+        
+    except nx.NetworkXNoPath:
+        print(f"No path found from {source} to {target}")
+        return None
+    
+    # Find alternative paths
+    all_paths = list(nx.all_simple_paths(G, source, target, cutoff=4))
+    
+    # Sort by efficiency
+    path_efficiencies = []
+    for path in all_paths:
+        eff = calculate_path_efficiency(G, path)
+        path_efficiencies.append((path, eff))
+    
+    path_efficiencies.sort(key=lambda x: x[1], reverse=True)
+    
+    print(f"\nTop {min(max_paths, len(path_efficiencies))} paths:")
+    for i, (path, eff) in enumerate(path_efficiencies[:max_paths]):
+        print(f"{i+1}. {' → '.join(path)} (efficiency: {eff:.3f})")
+    
+    return shortest_path
+
+def calculate_path_efficiency(G, path):
+    """Calculate overall efficiency of a path"""
+    if len(path) < 2:
+        return 0.0
+    
+    total_efficiency = 1.0
+    for i in range(len(path) - 1):
+        edge_data = G[path[i]][path[i+1]]
+        total_efficiency *= edge_data['efficiency']
+    
+    return total_efficiency
+
+# Find energy transfer paths
+print("Energy Transfer Path Analysis:")
+print("=" * 50)
+
+# Example: Find paths from TRP45 to TYR156
+source = 'TRP45'
+target = 'TYR156'
+
+find_energy_transfer_paths(fret_network, source, target)
+
+# Find all-pairs shortest paths
+print("\nAll-Pairs Shortest Paths:")
+all_pairs_paths = dict(nx.all_pairs_dijkstra_path(fret_network, weight='weight'))
+
+for source in fret_network.nodes():
+    for target in fret_network.nodes():
+        if source != target and target in all_pairs_paths[source]:
+            path = all_pairs_paths[source][target]
+            if len(path) > 1:  # Direct or indirect connection
+                eff = calculate_path_efficiency(fret_network, path)
+                print(f"{source} → {target}: {' → '.join(path)} (E={eff:.3f})")</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Path Efficiency</h4>
+                                    <p>Overall path efficiency is the product of individual edge efficiencies along the path.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Network Clustering</h3>
+                                <p>Identify aromatic residue communities:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">def analyze_network_clusters(G):
+    """Analyze network clustering and communities"""
+    
+    # Basic clustering coefficient
+    clustering = nx.clustering(G)
+    
+    # Community detection using modularity
+    communities = nx.community.greedy_modularity_communities(G)
+    
+    # Convert to dictionary format
+    community_dict = {}
+    for i, community in enumerate(communities):
+        for node in community:
+            community_dict[node] = i
+    
+    return clustering, community_dict
+
+# Analyze clusters
+clustering, communities = analyze_network_clusters(fret_network)
+
+print("Network Clustering Analysis:")
+print("-" * 40)
+for node in fret_network.nodes():
+    print(f"{node}: clustering = {clustering[node]:.3f}, "
+          f"community = {communities[node]}")
+
+print(f"\nNumber of communities: {len(set(communities.values()))}")
+
+# Visualize communities
+def visualize_communities(G, communities):
+    """Visualize network with community colors"""
+    pos = nx.spring_layout(G, seed=42)
+    
+    # Color nodes by community
+    colors = [communities[node] for node in G.nodes()]
+    
+    plt.figure(figsize=(12, 8))
+    nx.draw(G, pos, with_labels=True, node_color=colors, 
+            node_size=800, font_size=10, font_weight='bold',
+            cmap=plt.cm.Set3)
+    
+    # Add edge labels (efficiencies)
+    edge_labels = {(u, v): f"{d['efficiency']:.2f}" 
+                  for u, v, d in G.edges(data=True)}
+    nx.draw_networkx_edge_labels(G, pos, edge_labels, font_size=8)
+    
+    plt.title("Aromatic Residue Communities")
+    plt.show()
+
+visualize_communities(fret_network, communities)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-bar"></i> Advanced Network Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Dynamic Network Analysis</h3>
+                                <p>Analyze time-evolving FRET networks:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import numpy as np
+from collections import defaultdict
+
+def analyze_dynamic_networks(distance_trajectories, R0_dict, time_points):
+    """Analyze time-evolving FRET networks"""
+    
+    networks_over_time = []
+    statistics_over_time = []
+    
+    for t in range(time_points):
+        # Get distances at time t
+        current_distances = distance_trajectories[t]
+        
+        # Build network for this time point
+        G_t = build_fret_network(residues, current_distances, R0_dict)
+        networks_over_time.append(G_t)
+        
+        # Calculate network statistics
+        stats = {
+            'time': t,
+            'num_edges': G_t.number_of_edges(),
+            'density': nx.density(G_t),
+            'avg_clustering': np.mean(list(nx.clustering(G_t).values())),
+            'avg_path_length': nx.average_shortest_path_length(G_t) if nx.is_connected(G_t) else 0
+        }
+        statistics_over_time.append(stats)
+    
+    return networks_over_time, statistics_over_time
+
+# Example: Simulate distance changes over time
+time_points = 100
+base_distances = distances.copy()
+distance_trajectories = []
+
+for t in range(time_points):
+    # Add random fluctuations to simulate dynamics
+    noise = np.random.normal(0, 0.5, base_distances.shape)
+    current_distances = base_distances + noise
+    current_distances = np.maximum(current_distances, 0)  # Ensure non-negative
+    distance_trajectories.append(current_distances)
+
+# Analyze dynamic networks
+networks, stats = analyze_dynamic_networks(distance_trajectories, R0_dict, time_points)
+
+# Plot network evolution
+import matplotlib.pyplot as plt
+
+times = [s['time'] for s in stats]
+num_edges = [s['num_edges'] for s in stats]
+densities = [s['density'] for s in stats]
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8))
+
+ax1.plot(times, num_edges, 'b-', linewidth=2)
+ax1.set_ylabel('Number of FRET Connections')
+ax1.set_title('Dynamic FRET Network Evolution')
+ax1.grid(True, alpha=0.3)
+
+ax2.plot(times, densities, 'r-', linewidth=2)
+ax2.set_xlabel('Time (frames)')
+ax2.set_ylabel('Network Density')
+ax2.grid(True, alpha=0.3)
+
+plt.tight_layout()
+plt.show()</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Network Visualization</h3>
+                                <p>Create interactive network visualizations:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import plotly.graph_objects as go
+import plotly.express as px
+
+def create_interactive_network(G):
+    """Create interactive network visualization with Plotly"""
+    
+    # Get node positions using spring layout
+    pos = nx.spring_layout(G, seed=42)
+    
+    # Extract node and edge data
+    node_x = [pos[node][0] for node in G.nodes()]
+    node_y = [pos[node][1] for node in G.nodes()]
+    
+    # Node colors by residue type
+    node_colors = []
+    for node in G.nodes():
+        if G.nodes[node]['type'] == 'tryptophan':
+            node_colors.append('red')
+        elif G.nodes[node]['type'] == 'tyrosine':
+            node_colors.append('yellow')
+        else:
+            node_colors.append('blue')
+    
+    # Edge traces
+    edge_x = []
+    edge_y = []
+    edge_info = []
+    
+    for edge in G.edges(data=True):
+        x0, y0 = pos[edge[0]]
+        x1, y1 = pos[edge[1]]
+        edge_x.extend([x0, x1, None])
+        edge_y.extend([y0, y1, None])
+        edge_info.append(f"{edge[0]}-{edge[1]}: {edge[2]['efficiency']:.3f}")
+    
+    # Create figure
+    fig = go.Figure()
+    
+    # Add edges
+    fig.add_trace(go.Scatter(
+        x=edge_x, y=edge_y,
+        line=dict(width=2, color='#888'),
+        hoverinfo='none',
+        mode='lines'
+    ))
+    
+    # Add nodes
+    fig.add_trace(go.Scatter(
+        x=node_x, y=node_y,
+        mode='markers+text',
+        hoverinfo='text',
+        text=list(G.nodes()),
+        textposition="middle center",
+        marker=dict(
+            size=20,
+            color=node_colors,
+            line=dict(width=2, color='white')
+        )
+    ))
+    
+    # Update layout
+    fig.update_layout(
+        title="Interactive Aromatic FRET Network",
+        titlefont_size=16,
+        showlegend=False,
+        hovermode='closest',
+        margin=dict(b=20,l=5,r=5,t=40),
+        annotations=[ dict(
+            text="Red: Tryptophan | Yellow: Tyrosine | Blue: Phenylalanine",
+            showarrow=False,
+            xref="paper", yref="paper",
+            x=0.005, y=-0.002,
+            xanchor='left', yanchor='bottom',
+            font=dict(color='black', size=12)
+        )],
+        xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+        yaxis=dict(showgrid=False, zeroline=False, showticklabels=False)
+    )
+    
+    fig.show()
+
+# Create interactive visualization
+create_interactive_network(fret_network)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-project-diagram"></i> NetworkX Functions</h3>
+                            <div class="function-list">
+                                <div class="function-item">
+                                    <code>nx.Graph()</code>
+                                    <span>Create undirected graph</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.DiGraph()</code>
+                                    <span>Create directed graph</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.degree_centrality()</code>
+                                    <span>Degree centrality</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.betweenness_centrality()</code>
+                                    <span>Betweenness centrality</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.shortest_path()</code>
+                                    <span>Shortest path algorithm</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.community.greedy_modularity_communities()</code>
+                                    <span>Community detection</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.clustering()</code>
+                                    <span>Clustering coefficient</span>
+                                </div>
+                                <div class="function-item">
+                                    <code>nx.spring_layout()</code>
+                                    <span>Force-directed layout</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-chart-line"></i> Network Metrics</h3>
+                            <div class="metrics-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Metric</th>
+                                            <th>Range</th>
+                                            <th>Interpretation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Density</td>
+                                            <td>0-1</td>
+                                            <td>Network connectivity</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Clustering</td>
+                                            <td>0-1</td>
+                                            <td>Local connectivity</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Betweenness</td>
+                                            <td>0-1</td>
+                                            <td>Bridge importance</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Closeness</td>
+                                            <td>0-1</td>
+                                            <td>Centrality</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Common Issues</h3>
+                            <ul class="issues-list">
+                                <li><strong>Disconnected Networks:</strong> Check if all residues are connected</li>
+                                <li><strong>Edge Weights:</strong> Use appropriate weights for path analysis</li>
+                                <li><strong>Memory:</strong> Large networks may require more RAM</li>
+                                <li><strong>Visualization:</strong> Use layout algorithms for clear displays</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on NetworkX projects for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Protein FRET Network</h3>
+                        <p>Build complete aromatic residue network from protein structure</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Parse PDB file for aromatic residues</div>
+                            <div class="step">2. Calculate inter-residue distances</div>
+                            <div class="step">3. Build FRET efficiency network</div>
+                            <div class="step">4. Analyze network properties</div>
+                            <div class="step">5. Visualize with community detection</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: Dynamic Analysis</h3>
+                        <p>Analyze time-evolving energy transfer networks</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Load MD trajectory data</div>
+                            <div class="step">2. Build networks for each frame</div>
+                            <div class="step">3. Track network statistics over time</div>
+                            <div class="step">4. Identify persistent pathways</div>
+                            <div class="step">5. Create animated visualization</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Path Optimization</h3>
+                        <p>Find optimal energy transfer pathways</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Define source and target residues</div>
+                            <div class="step">2. Calculate all possible paths</div>
+                            <div class="step">3. Rank by efficiency</div>
+                            <div class="step">4. Analyze path statistics</div>
+                            <div class="step">5. Visualize best pathways</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Network analysis tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="gromacs.html">GROMACS</a></li>
+                        <li><a href="vmd.html">VMD</a></li>
+                        <li><a href="orca.html">ORCA</a></li>
+                        <li><a href="multiwfn.html">Multiwfn</a></li>
+                        <li><a href="pyscf.html">PySCF</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="https://networkx.org/" target="_blank">NetworkX Website</a></li>
+                        <li><a href="https://networkx.org/documentation/stable/" target="_blank">Documentation</a></li>
+                        <li><a href="https://github.com/networkx/networkx" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PySCF Tutorial - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="../tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="../phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="../cofactors.html" class="nav-link">Cofactors</a></li>
+                    <li><a href="../comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="../tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="pyscf.html" class="nav-link active">PySCF</a></li>
+                    <li><a href="../references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tools-main">
+        <section class="tool-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>PySCF</h1>
+                    <p class="hero-subtitle">Python Quantum Chemistry for Aromatic Systems</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why PySCF?</h2>
+                    <p>Powerful Python library for quantum chemistry with excellent TD-DFT and multi-reference capabilities</p>
+                </div>
+                
+                <div class="tool-features">
+                    <div class="feature-item">
+                        <div class="feature-icon pyscf-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Python Integration</h3>
+                        <p>Seamless integration with scientific Python ecosystem</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon pyscf-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Fast TD-DFT</h3>
+                        <p>Efficient excited state calculations</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon pyscf-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Customizable</h3>
+                        <p>Easy to extend and customize calculations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-play-circle"></i> Getting Started</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Installation and Setup</h3>
+                                <div class="step-by-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Install PySCF</h4>
+                                        <p>Install PySCF and dependencies:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-bash"># Using pip (recommended)
+pip install pyscf
+
+# Using conda
+conda install -c conda-forge pyscf
+
+# For development version
+git clone https://github.com/pyscf/pyscf.git
+cd pyscf
+pip install -e .
+
+# Verify installation
+python -c "import pyscf; print(pyscf.__version__)"</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Dependencies</h4>
+                                            <p>PySCF requires NumPy, SciPy, and h5py. Install with pip for best compatibility.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="step-by-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Basic PySCF Script</h4>
+                                        <p>Structure of a PySCF calculation:</p>
+                                        <div class="code-block">
+                                            <pre><code class="language-python">from pyscf import gto, scf, tdscf, lib
+
+# Define molecular geometry
+mol = gto.Mole()
+mol.atom = '''
+C    0.000000    0.000000    0.000000
+H    0.000000    0.000000    0.000000
+N    0.000000    0.000000    0.000000
+O    0.000000    0.000000    0.000000
+C    1.200000    0.000000    0.000000
+H    1.400000    0.000000    0.000000
+N    1.400000    0.000000    0.000000
+O    1.200000    0.000000    0.000000
+C    2.600000    1.400000    0.000000
+H    3.200000    1.400000    0.000000
+N    1.600000    0.000000    0.000000
+O    2.400000    0.000000    0.000000
+'''
+
+# Set calculation parameters
+mol.basis = 'def2-svp'
+mol.charge = 0
+mol.spin = 0  # Singlet
+mol.build()
+
+# Perform SCF calculation
+mf = scf.RHF(mol)
+mf.kernel()
+
+print(f"SCF converged: {mf.converged}")
+print(f"Total energy: {mf.e_tot:.6f} Hartree")</code></pre>
+                                        </div>
+                                        
+                                        <div class="pro-tip">
+                                            <h4><i class="fas fa-lightbulb"></i> Molecule Object</h4>
+                                            <p>Always call mol.build() after setting up the molecule to initialize the calculation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-atom"></i> TD-DFT Calculations</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Excited States of Aromatic Residues</h3>
+                                <p>Calculate excitation energies and properties:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">from pyscf import gto, scf, tdscf
+import numpy as np
+
+# Define tryptophan fragment (indole ring)
+mol = gto.Mole()
+mol.atom = '''
+C    0.000    1.402    0.000
+C    1.214    0.701    0.000
+C    1.214   -0.701    0.000
+C    0.000   -1.402    0.000
+C   -1.214   -0.701    0.000
+C   -1.214    0.701    0.000
+N    0.000    0.000    0.000
+H    2.162    1.244    0.000
+H    2.162   -1.244    0.000
+H   -2.162   -1.244    0.000
+H   -2.162    1.244    0.000
+H    0.000    2.492    0.000
+'''
+mol.basis = 'def2-tzvp'
+mol.charge = 0
+mol.spin = 0
+mol.build()
+
+# Ground state calculation
+mf = scf.RHF(mol).run()
+
+# TD-DFT calculation
+td = tdscf.TDDFT(mf)
+td.nstates = 10
+td.kernel()
+
+# Extract excitation energies and oscillator strengths
+print("State   Energy (eV)   λ (nm)   f      μ (D)")
+print("-" * 55)
+
+for i in range(td.nstates):
+    energy_ev = td.e[i] * 27.2114  # Convert Hartree to eV
+    wavelength_nm = 1240.0 / energy_ev  # Convert to nm
+    osc_strength = td.oscillator_strength[i]
+    
+    # Calculate transition dipole moment
+    if osc_strength > 0:
+        mu_debye = np.sqrt(3 * osc_strength / (2 * energy_ev / 27.2114)) * 2.541746
+    else:
+        mu_debye = 0.0
+    
+    print(f"{i+1:2d}   {energy_ev:8.3f}   {wavelength_nm:6.1f}   {osc_strength:.3f}   {mu_debye:.2f}")</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> TD-DFT Methods</h4>
+                                    <p>Use TDA for faster calculations: td = tdscf.TDA(mf) instead of TDDFT</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Natural Transition Orbitals</h3>
+                                <p>Generate NTOs for excited state analysis:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">from pyscf import lo
+
+# Calculate NTOs for first excited state
+td = tdscf.TDDFT(mf)
+td.nstates = 5
+td.kernel()
+
+# Get NTOs for state 0 (first excited state)
+nto_pair = td.get_nto(state=0)
+
+# Hole orbital (occupied)
+hole_orbital = nto_pair[0]
+# Electron orbital (virtual)
+electron_orbital = nto_pair[1]
+
+# Generate cube files for visualization
+from pyscf.tools import cubegen
+
+# Hole orbital cube
+cubegen.orbital(mol, hole_orbital, 'hole.cube', nx=80, ny=80, nz=80)
+
+# Electron orbital cube
+cubegen.orbital(mol, electron_orbital, 'electron.cube', nx=80, ny=80, nz=80)
+
+print("NTO cube files generated: hole.cube, electron.cube")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-bar"></i> Advanced Analysis</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Förster Radius Calculation</h3>
+                                <p>Calculate energy transfer parameters:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">import numpy as np
+from scipy.integrate import simps
+from pyscf import gto, scf, tdscf
+
+def calculate_förster_radius(donor_mol, acceptor_mol, kappa2=2/3, QD=0.2, n=1.33):
+    """Calculate Förster radius from PySCF TD-DFT results"""
+    
+    # Donor calculation
+    donor_mf = scf.RHF(donor_mol).run()
+    donor_td = tdscf.TDDFT(donor_mf)
+    donor_td.nstates = 10
+    donor_td.kernel()
+    
+    # Acceptor calculation
+    acceptor_mf = scf.RHF(acceptor_mol).run()
+    acceptor_td = tdscf.TDDFT(acceptor_mol)
+    acceptor_td.nstates = 10
+    acceptor_td.kernel()
+    
+    # Create wavelength grid
+    wavelengths = np.linspace(250, 400, 1000)
+    
+    # Donor emission spectrum (simplified)
+    donor_emission = np.zeros_like(wavelengths)
+    for i in range(donor_td.nstates):
+        energy_ev = donor_td.e[i] * 27.2114
+        wavelength_nm = 1240.0 / energy_ev
+        f = donor_td.oscillator_strength[i]
+        
+        if f > 0.01:  # Only significant transitions
+            sigma = 10  # nm
+            donor_emission += f * np.exp(-(wavelengths - wavelength_nm)**2 / (2 * sigma**2))
+    
+    # Acceptor absorption spectrum
+    acceptor_absorption = np.zeros_like(wavelengths)
+    for i in range(acceptor_td.nstates):
+        energy_ev = acceptor_td.e[i] * 27.2114
+        wavelength_nm = 1240.0 / energy_ev
+        f = acceptor_td.oscillator_strength[i]
+        
+        if f > 0.01:
+            sigma = 10
+            acceptor_absorption += f * np.exp(-(wavelengths - wavelength_nm)**2 / (2 * sigma**2))
+    
+    # Calculate overlap integral J
+    J = simps(donor_emission * acceptor_absorption / wavelengths**4, wavelengths)
+    
+    # Calculate Förster radius
+    constant = 8.79e-25  # M^-1 cm^3
+    R0_6 = (constant * kappa2 * QD * J) / (n**4)
+    R0 = (R0_6 ** (1/6)) * 1e10  # Convert to Angstroms
+    
+    return R0
+
+# Example usage
+# Define tryptophan (donor) and tyrosine (acceptor) fragments
+trp_mol = gto.M(atom='''C 0 0 0; N 0 0 0; C 0 0 0''', basis='def2-svp')
+tyr_mol = gto.M(atom='''C 0 0 0; O 0 0 0; C 0 0 0''', basis='def2-svp')
+
+R0 = calculate_förster_radius(trp_mol, tyr_mol)
+print(f"Förster radius: {R0:.1f} Å")</code></pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Charge Transfer Analysis</h3>
+                                <p>Analyze electron transfer between aromatics:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">from pyscf import gto, scf, tdscf, lo
+import numpy as np
+
+# Define aromatic dimer
+dimer_mol = gto.Mole()
+dimer_mol.atom = '''
+# Tryptophan fragment
+C    0.000    1.402    0.000
+C    1.214    0.701    0.000
+# ... (other Trp atoms)
+
+# Tyrosine fragment
+C    5.000    1.402    0.000
+C    6.214    0.701    0.000
+# ... (other Tyr atoms)
+'''
+dimer_mol.basis = 'def2-svp'
+dimer_mol.charge = 0
+dimer_mol.spin = 0
+dimer_mol.build()
+
+# Ground state calculation
+mf = scf.RHF(dimer_mol).run()
+
+# TD-DFT for charge transfer states
+td = tdscf.TDDFT(mf)
+td.nstates = 20
+td.kernel()
+
+# Analyze charge transfer character
+for i in range(td.nstates):
+    # Get transition density matrix
+    trans_density = td.get_transition_density(i)
+    
+    # Calculate charge transfer distance
+    # (simplified - use Mulliken charges)
+    ground_charges = mf.mulliken_pop()[0]
+    excited_charges = mf.make_rdm1() + trans_density
+    
+    # Calculate charge transfer
+    ct_distance = np.sum(np.abs(excited_charges - ground_charges))
+    
+    if ct_distance > 0.5:  # Significant charge transfer
+        energy_ev = td.e[i] * 27.2114
+        print(f"State {i+1}: CT character, Energy = {energy_ev:.2f} eV, CT distance = {ct_distance:.2f}")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cogs"></i> Advanced PySCF Features</h2>
+                            
+                            <div class="tutorial-section">
+                                <h3>Multi-Reference Calculations</h3>
+                                <p>CASSCF for challenging excited states:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">from pyscf import mcscf
+
+# CASSCF calculation for aromatic system
+mol = gto.M(atom='C 0 0 0; C 1.4 0 0; C 2.8 0 0', basis='def2-svp')
+mol.build()
+
+# Ground state
+mf = scf.RHF(mol).run()
+
+# CASSCF(6,6) - 6 electrons in 6 orbitals
+mycas = mcscf.CASSCF(mf, 6, 6)
+mycas.kernel()
+
+# State-averaged CASSCF
+mycas_sa = mcscf.CASSCF(mf, 6, 6)
+mycas_sa.state_average_([0.5, 0.5])  # Average over 2 states
+mycas_sa.kernel()
+
+# CASPT2 correction
+from pyscf import mrpt
+pt2 = mrpt.CASPT2(mycas)
+pt2.kernel()
+
+print(f"CASSCF energy: {mycas.e_tot:.6f} Hartree")
+print(f"CASPT2 energy: {pt2.e_tot:.6f} Hartree")</code></pre>
+                                </div>
+                                
+                                <div class="pro-tip">
+                                    <h4><i class="fas fa-lightbulb"></i> Active Space</h4>
+                                    <p>For aromatic systems, include π and π* orbitals in the active space for accurate excited states.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tutorial-section">
+                                <h3>Custom Functionals</h3>
+                                <p>Define your own DFT functional:</p>
+                                <div class="code-block">
+                                    <pre><code class="language-python">from pyscf import dft
+
+# Define custom functional
+def my_custom_functional(x, c):
+    """Custom DFT functional for aromatic systems"""
+    # Exchange part (simplified)
+    fx = 0.7 * x + 0.3 * x**(3/2)
+    
+    # Correlation part
+    fc = 0.8 * c + 0.2 * c**(3/2)
+    
+    return fx, fc
+
+# Use custom functional
+mf = dft.RKS(mol)
+mf.xc = my_custom_functional
+mf.kernel()
+
+print(f"Custom functional energy: {mf.e_tot:.6f} Hartree")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-code"></i> PySCF Modules</h3>
+                            <div class="module-list">
+                                <div class="module-item">
+                                    <code>gto</code>
+                                    <span>Molecular geometry and basis sets</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>scf</code>
+                                    <span>Self-consistent field methods</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>tdscf</code>
+                                    <span>TD-DFT excited states</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>mcscf</code>
+                                    <span>Multi-reference methods</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>mp</code>
+                                    <span>Møller-Plesset perturbation</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>cc</code>
+                                    <span>Coupled cluster methods</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>lo</code>
+                                    <span>Localized orbitals</span>
+                                </div>
+                                <div class="module-item">
+                                    <code>dft</code>
+                                    <span>Density functional theory</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-chart-line"></i> PySCF vs Traditional</h3>
+                            <div class="comparison-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>PySCF</th>
+                                            <th>Traditional</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Flexibility</td>
+                                            <td class="advantage">Highly customizable</td>
+                                            <td>Limited</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Integration</td>
+                                            <td class="advantage">Python ecosystem</td>
+                                            <td>Standalone</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Speed</td>
+                                            <td>Fast (Python + C)</td>
+                                            <td>Very Fast (Fortran)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Learning Curve</td>
+                                            <td>Python knowledge</td>
+                                            <td class="advantage">Input files</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Common Issues</h3>
+                            <ul class="issues-list">
+                                <li><strong>SCF Convergence:</strong> Try different initial guesses or damping</li>
+                                <li><strong>Memory:</strong> Use density fitting for large systems</li>
+                                <li><strong>Basis Set:</strong> Check compatibility with methods</li>
+                                <li><strong>Python Version:</strong> Use Python 3.7+ for best compatibility</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practice-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Practice Projects</h2>
+                    <p>Hands-on PySCF projects for aromatic systems</p>
+                </div>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <h3>Project 1: Aromatic Spectra</h3>
+                        <p>Calculate absorption spectra using PySCF</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Define aromatic residue geometries</div>
+                            <div class="step">2. Perform TD-DFT calculations</div>
+                            <div class="step">3. Extract excitation energies</div>
+                            <div class="step">4. Generate absorption spectra</div>
+                            <div class="step">5. Compare with experimental data</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 2: FRET Network</h3>
+                        <p>Build FRET network analysis pipeline</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Calculate donor/acceptor spectra</div>
+                            <div class="step">2. Compute Förster radii</div>
+                            <div class="step">3. Build network graph</div>
+                            <div class="step">4. Analyze energy transfer pathways</div>
+                            <div class="step">5. Visualize network dynamics</div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <h3>Project 3: Custom Analysis</h3>
+                        <p>Develop custom analysis tools</p>
+                        <div class="exercise-steps">
+                            <div class="step">1. Implement custom functional</div>
+                            <div class="step">2. Create analysis pipeline</div>
+                            <div class="step">3. Add visualization tools</div>
+                            <div class="step">4. Integrate with other tools</div>
+                            <div class="step">5. Package as reusable module</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>Python quantum chemistry tutorials for aromatic systems</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../tryptophan.html">Tryptophan</a></li>
+                        <li><a href="../tyrosine.html">Tyrosine</a></li>
+                        <li><a href="../phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="../cofactors.html">Cofactors</a></li>
+                        <li><a href="../comparison.html">Comparison</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="gaussian.html">Gaussian</a></li>
+                        <li><a href="gromacs.html">GROMACS</a></li>
+                        <li><a href="vmd.html">VMD</a></li>
+                        <li><a href="orca.html">ORCA</a></li>
+                        <li><a href="multiwfn.html">Multiwfn</a></li>
+                        <li><a href="../references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../references.html">References</a></li>
+                        <li><a href="https://pyscf.org/" target="_blank">PySCF Website</a></li>
+                        <li><a href="https://pyscf.org/user/index.html" target="_blank">Documentation</a></li>
+                        <li><a href="https://github.com/pyscf/pyscf" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('pre code').forEach(codeBlock => {
+            codeBlock.style.cursor = 'pointer';
+            codeBlock.title = 'Click to copy code';
+            
+            codeBlock.addEventListener('click', function() {
+                const text = this.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Visual feedback
+                    const originalBg = this.style.backgroundColor;
+                    this.style.backgroundColor = '#4CAF50';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = originalBg;
+                        this.style.color = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

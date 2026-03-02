@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phenylalanine (F) - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="phenylalanine.html" class="nav-link active">Phenylalanine</a></li>
+                    <li><a href="comparison.html" class="nav-link">Comparison</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="residue-main">
+        <section class="residue-hero phe-hero">
+            <div class="container">
+                <div class="residue-hero-content">
+                    <div class="residue-symbol-large">F</div>
+                    <h1>Phenylalanine</h1>
+                    <p class="residue-tagline">The fundamental aromatic building block with structural and energy transfer roles</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">165.19</div>
+                        <div class="stat-label">Molecular Weight (Da)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">260-270</div>
+                        <div class="stat-label">Absorption λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">280-290</div>
+                        <div class="stat-label">Emission λ<sub>max</sub> (nm)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0.001-0.03</div>
+                        <div class="stat-label">Quantum Yield</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="two-column">
+                    <div class="main-content">
+                        <div class="section-block">
+                            <h2><i class="fas fa-flask"></i> Basic Biochemistry</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Chemical Structure</h3>
+                                    <p>Phenylalanine features a <strong>benzyl side chain</strong> - a simple phenyl ring attached to a methylene group. This makes it the most basic aromatic amino acid and the fundamental building block for other aromatic residues.</p>
+                                    <div class="chemical-formula">
+                                        <strong>Molecular Formula:</strong> C₉H₁₁NO₂
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Side Chain Properties</h3>
+                                    <ul class="property-list">
+                                        <li><strong>pKa (α-COOH):</strong> 1.83</li>
+                                        <li><strong>pKa (α-NH₃⁺):</strong> 9.13</li>
+                                        <li><strong>Hydropathy Index:</strong> 2.8 (hydrophobic)</li>
+                                        <li><strong>Side Chain pKa:</strong> No ionizable group</li>
+                                        <li><strong>Ring Type:</strong> Benzyl (phenyl ring with CH₂ linker)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Genetic Code</h3>
+                                    <div class="codon-table">
+                                        <div class="codon-row">
+                                            <span class="codon">UUU</span>
+                                            <span class="codon">UUC</span>
+                                            <span class="description">Phenylalanine codons</span>
+                                        </div>
+                                    </div>
+                                    <p class="note">Phenylalanine is encoded by two codons, similar to tyrosine, allowing for codon usage optimization.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-cube"></i> Structural Biology</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Protein Locations</h3>
+                                    <p>Phenylalanine is relatively abundant (~4% of amino acids) with primarily structural roles:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Hydrophobic core:</strong> Frequently buried in protein interiors</li>
+                                        <li><strong>Membrane proteins:</strong> Common in transmembrane helices</li>
+                                        <li><strong>Structural motifs:</strong> β-sheets and α-helices stabilization</li>
+                                        <li><strong>Binding pockets:</strong> Forms aromatic walls in ligand-binding sites</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Aromatic Interactions</h3>
+                                    <p>The phenyl ring engages in classic aromatic interactions:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>π-π stacking:</strong> Both parallel and T-shaped interactions</li>
+                                        <li><strong>Hydrophobic effect:</strong> Major contributor to protein stability</li>
+                                        <li><strong>Cation-π interactions:</strong> Interacts with Lys, Arg side chains</li>
+                                        <li><strong>Van der Waals:</strong> Extensive non-polar contacts</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Structural Role</h3>
+                                    <p>Phenylalanine is primarily a structural residue:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Core packing:</strong> Optimizes hydrophobic core density</li>
+                                        <li><strong>Helix capping:</strong> Often found at helix termini</li>
+                                        <li><strong>β-sheet stabilization:</strong> Contributes to sheet formation</li>
+                                        <li><strong>Rigid scaffold:</strong> Provides structural rigidity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-lightbulb"></i> Spectroscopy & Photophysics</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Absorption Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Primary absorption:</span>
+                                            <span class="value">260-270 nm (π→π*)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Secondary absorption:</span>
+                                            <span class="value">206 nm (π→π*)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Molar absorptivity (ε):</span>
+                                            <span class="value">200 M⁻¹cm⁻¹</span>
+                                        </div>
+                                    </div>
+                                    <p>The weak absorption makes phenylalanine difficult to detect in mixed aromatic systems.</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Fluorescence Characteristics</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Emission maximum:</span>
+                                            <span class="value">280-290 nm (environment-independent)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Quantum yield:</span>
+                                            <span class="value">0.001-0.03 (very low)</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Fluorescence lifetime:</span>
+                                            <span class="value">6-7 ns</span>
+                                        </div>
+                                    </div>
+                                    <p class="note"><strong>Weak fluorescence:</strong> Very low quantum yield makes phenylalanine a poor fluorescent probe but useful as an energy donor.</p>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Transition Dipole Properties</h3>
+                                    <div class="spectral-data">
+                                        <div class="data-row">
+                                            <span class="label">Transition dipole moment:</span>
+                                            <span class="value">μ ≈ 0.2-0.6 D</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Oscillator strength:</span>
+                                            <span class="value">f ≈ 0.02</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span class="label">Orientation:</span>
+                                            <span class="value">In phenyl plane, perpendicular to C-CH₂ bond</span>
+                                        </div>
+                                    </div>
+                                    <p>The weak transition dipole limits phenylalanine's role in energy transfer but makes it a suitable donor to stronger acceptors.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-bolt"></i> Biophysical Roles</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Energy Transfer</h3>
+                                    <p>Phenylalanine serves primarily as an energy donor:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>FRET donor:</strong> To tyrosine and tryptophan</li>
+                                        <strong>Energy funnel:</strong> Initial step in aromatic energy cascades</li>
+                                        <li><strong>Spectral overlap:</strong> Good overlap with tyrosine absorption</li>
+                                        <li><strong>Network initiator:</strong> Starts energy transfer pathways</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Structural Functions</h3>
+                                    <p>Primary role in protein architecture:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Core packing:</strong> Optimizes hydrophobic interactions</li>
+                                        <li><strong>Membrane anchoring:</strong> Stabilizes transmembrane regions</li>
+                                        <li><strong>Protein folding:</strong> Nucleates hydrophobic collapse</li>
+                                        <li><strong>Structural motifs:</strong> Contributes to fold stability</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Metabolic Role</h3>
+                                    <p>Essential amino acid with metabolic significance:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Essential nutrient:</strong> Must be obtained from diet</li>
+                                        <li><strong>Tyrosine precursor:</strong> Converted to tyrosine via hydroxylation</li>
+                                        <li><strong>Neurotransmitter synthesis:</strong> Precursor to dopamine, norepinephrine</li>
+                                        <li><strong>Phenylpropanoid pathway:</strong> Plant secondary metabolites</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-chart-line"></i> Energy Transfer Analysis</h2>
+                            
+                            <div class="formula-section">
+                                <h3>Förster Radius Calculations</h3>
+                                <div class="formula-box">
+                                    <div class="formula">
+                                        <strong>R₀(Phe→Tyr) ≈ <10-15 Å</strong>
+                                    </div>
+                                    <div class="formula">
+                                        <strong>R₀(Phe→Trp) ≈ <10-15 Å</strong>
+                                    </div>
+                                    <p class="formula-description">
+                                        Shorter Förster radii due to weak fluorescence and low quantum yield
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="energyChart"></canvas>
+                            </div>
+                            
+                            <div class="info-card">
+                                <h3>Energy Cascade Role</h3>
+                                <p>Phenylalanine initiates aromatic energy transfer cascades:</p>
+                                <ul class="feature-list">
+                                    <li><strong>Primary donor:</strong> Absorbs high-energy UV photons</li>
+                                    <li><strong>Energy funneling:</strong> Transfers energy to tyrosine and tryptophan</li>
+                                    <li><strong>Photoprotection:</strong> Dissipates harmful UV radiation</li>
+                                    <li><strong>Network connectivity:</strong> Links distant aromatic residues</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2><i class="fas fa-vial"></i> Biological Significance</h2>
+                            
+                            <div class="info-grid">
+                                <div class="info-card">
+                                    <h3>Medical Relevance</h3>
+                                    <p>Phenylalanine metabolism disorders:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Phenylketonuria (PKU):</strong> Genetic disorder affecting phenylalanine metabolism</li>
+                                        <li><strong>Dietary restrictions:</strong> Low phenylalanine diet for PKU patients</li>
+                                        <li><strong>Neurotoxicity:</strong> High levels can cause neurological damage</li>
+                                        <li><strong>Newborn screening:</strong> Routine testing for PKU</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Nutritional Aspects</h3>
+                                    <p>Essential amino acid requirements:</p>
+                                    <ul class="feature-list">
+                                        <li><strong>Daily requirement:</strong> ~33 mg/kg body weight</li>
+                                        <li><strong>Food sources:</strong> Meat, fish, eggs, dairy, nuts</li>
+                                        <li><strong>Protein quality:</strong> Key component of complete proteins</li>
+                                        <li><strong>Supplementation:</strong> Used in medical nutrition products</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-microscope"></i> Research Applications</h3>
+                            <ul class="sidebar-list">
+                                <li>Protein folding studies</li>
+                                <li>Hydrophobic core analysis</li>
+                                <li>Energy transfer networks</li>
+                                <li>Membrane protein studies</li>
+                                <li>Structural biology</li>
+                                <li>Spectroscopic studies</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-database"></i> Key References</h3>
+                            <ul class="reference-list">
+                                <li>Lakowicz, J.R. (2006). <em>Principles of Fluorescence Spectroscopy</em></li>
+                                <li>Valeur, B. (2002). <em>Molecular Fluorescence</em></li>
+                                <li>Chen, Y. et al. (2021). Aromatic energy cascades. <em>Biophys. J.</em></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-link"></i> External Resources</h3>
+                            <ul class="sidebar-list">
+                                <li><a href="https://www.rcsb.org/ligand/PHE" target="_blank">RCSB PDB Phenylalanine</a></li>
+                                <li><a href="https://www.uniprot.org/uniprotkb/P00787" target="_blank">Phenylalanine Hydroxylase</a></li>
+                                <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/phenylalanine" target="_blank">PubChem Entry</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>A comprehensive research resource for understanding the role of aromatic amino acids in protein biophysics and quantum biology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tryptophan.html">Tryptophan</a></li>
+                        <li><a href="tyrosine.html">Tyrosine</a></li>
+                        <li><a href="cofactors.html">Cofactors</a></li>
+                        <li><a href="comparison.html">Comparative Analysis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="https://www.ncbi.nlm.nih.gov/books" target="_blank">NCBI Bookshelf</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Energy Transfer Efficiency Chart
+        const ctx = document.getElementById('energyChart').getContext('2d');
+        const energyChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Phe→Tyr', 'Phe→Trp', 'Tyr→Trp', 'Trp→Tyr', 'Trp→Phe'],
+                datasets: [{
+                    label: 'Förster Radius (Å)',
+                    data: [15, 13, 20, 18, 12],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(153, 102, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Förster Radii for Aromatic Energy Transfer Pairs'
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Energy Transfer Direction'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Förster Radius (Å)'
+                        },
+                        beginAtZero: true,
+                        max: 25
+                    }
+                }
+            }
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

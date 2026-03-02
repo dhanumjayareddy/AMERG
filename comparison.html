@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparative Analysis - Aromatic Energy Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Aromatic Energy Transport</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tryptophan.html" class="nav-link">Tryptophan</a></li>
+                    <li><a href="tyrosine.html" class="nav-link">Tyrosine</a></li>
+                    <li><a href="phenylalanine.html" class="nav-link">Phenylalanine</a></li>
+                    <li><a href="comparison.html" class="nav-link active">Comparison</a></li>
+                    <li><a href="tools.html" class="nav-link">Tools</a></li>
+                    <li><a href="references.html" class="nav-link">References</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="comparison-main">
+        <section class="comparison-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Comparative Biophysical Analysis</h1>
+                    <p class="hero-subtitle">Direct comparison of aromatic amino acid properties and energy transport capabilities</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-table-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Property Comparison Table</h2>
+                    <p>Key biophysical and spectroscopic properties of the three aromatic amino acids</p>
+                </div>
+                
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th class="trp-header">Tryptophan (W)</th>
+                                <th class="tyr-header">Tyrosine (Y)</th>
+                                <th class="phe-header">Phenylalanine (F)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-row">
+                                <td colspan="4" class="category-header"><i class="fas fa-flask"></i> Basic Properties</td>
+                            </tr>
+                            <tr>
+                                <td>Molecular Weight (Da)</td>
+                                <td>204.23</td>
+                                <td>181.19</td>
+                                <td>165.19</td>
+                            </tr>
+                            <tr>
+                                <td>Ring Type</td>
+                                <td>Indole (heterocyclic)</td>
+                                <td>Phenol</td>
+                                <td>Benzyl</td>
+                            </tr>
+                            <tr>
+                                <td>Hydropathy Index</td>
+                                <td>-0.9</td>
+                                <td>-1.3</td>
+                                <td>2.8</td>
+                            </tr>
+                            <tr>
+                                <td>Abundance in Proteins</td>
+                                <td>~1%</td>
+                                <td>~3%</td>
+                                <td>~4%</td>
+                            </tr>
+                            
+                            <tr class="category-row">
+                                <td colspan="4" class="category-header"><i class="fas fa-lightbulb"></i> Spectroscopic Properties</td>
+                            </tr>
+                            <tr>
+                                <td>Absorption λ<sub>max</sub> (nm)</td>
+                                <td>280</td>
+                                <td>275-276</td>
+                                <td>257</td>
+                            </tr>
+                            <tr>
+                                <td>Emission λ<sub>max</sub> (nm)</td>
+                                <td>320-350</td>
+                                <td>303</td>
+                                <td>280-290</td>
+                            </tr>
+                            <tr>
+                                <td>Quantum Yield</td>
+                                <td>0.10-0.35</td>
+                                <td>0.02-0.14</td>
+                                <td>0.001-0.03</td>
+                            </tr>
+                            <tr>
+                                <td>Fluorescence Lifetime (ns)</td>
+                                <td>1-6</td>
+                                <td>3-8</td>
+                                <td>6-7</td>
+                            </tr>
+                            <tr>
+                                <td>Molar Absorptivity (M⁻¹cm⁻¹)</td>
+                                <td>5500-6000</td>
+                                <td>1400-1500</td>
+                                <td>200</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="category-header"><i class="fas fa-pills"></i> Biological Cofactors</td>
+                            </tr>
+                            <tr>
+                                <td>Molecule</td>
+                                <td class="cof-header">FAD</td>
+                                <td class="cof-header">NADH</td>
+                                <td class="cof-header">Notes</td>
+                            </tr>
+                            <tr>
+                                <td>Molecular Weight (Da)</td>
+                                <td>785.6</td>
+                                <td>663.4</td>
+                                <td>Flavin > Nicotinamide</td>
+                            </tr>
+                            <tr>
+                                <td>Absorption λ<sub>max</sub> (nm)</td>
+                                <td>370-450</td>
+                                <td>260-340</td>
+                                <td>Visible vs UV</td>
+                            </tr>
+                            <tr>
+                                <td>Emission λ<sub>max</sub> (nm)</td>
+                                <td>520-530</td>
+                                <td>440-470</td>
+                                <td>Strong vs weak</td>
+                            </tr>
+                            <tr>
+                                <td>Quantum Yield</td>
+                                <td>0.05-0.40</td>
+                                <td>0.01-0.02</td>
+                                <td>Environment-dependent</td>
+                            </tr>
+                            <tr>
+                                <td>Redox Potential (V vs NHE)</td>
+                                <td>-0.219</td>
+                                <td>-0.320</td>
+                                <td>FAD less negative</td>
+                            </tr>
+                            <tr>
+                                <td>Electron Capacity</td>
+                                <td>2 e⁻ (stepwise)</td>
+                                <td>2 e⁻ (hydride)</td>
+                                <td>Different mechanisms</td>
+                            </tr>
+                            
+                            <tr class="category-row">
+                                <td colspan="4" class="category-header"><i class="fas fa-bolt"></i> Energy Transfer Properties</td>
+                            </tr>
+                            <tr>
+                                <td>Transition Dipole Moment (D)</td>
+                                <td>1.5-3.0</td>
+                                <td>0.8-1.6</td>
+                                <td>0.2-0.6</td>
+                            </tr>
+                            <tr>
+                                <td>Oscillator Strength</td>
+                                <td>0.15</td>
+                                <td>0.08</td>
+                                <td>0.02</td>
+                            </tr>
+                            <tr>
+                                <td>Typical Förster Radius (Å)</td>
+                                <td>15-25</td>
+                                <td>10-20</td>
+                                <td><10-15</td>
+                            </tr>
+                            <tr>
+                                <td>Environmental Sensitivity</td>
+                                <td>High</td>
+                                <td>Moderate</td>
+                                <td>Low</td>
+                            </tr>
+                            
+                            <tr class="category-row">
+                                <td colspan="4" class="category-header"><i class="fas fa-cube"></i> Structural Roles</td>
+                            </tr>
+                            <tr>
+                                <td>Typical Location</td>
+                                <td>Core/Interface</td>
+                                <td>Surface/Active Site</td>
+                                <td>Core/Membrane</td>
+                            </tr>
+                            <tr>
+                                <td>Primary Function</td>
+                                <td>Energy Transfer</td>
+                                <td>Signaling/Redox</td>
+                                <td>Structural</td>
+                            </tr>
+                            <tr>
+                                <td>Conservation</td>
+                                <td>High (when present)</td>
+                                <td>Moderate</td>
+                                <td>Low-Moderate</td>
+                            </tr>
+                            
+                            <tr class="category-row">
+                                <td colspan="4" class="category-header"><i class="fas fa-vial"></i> Chemical Properties</td>
+                            </tr>
+                            <tr>
+                                <td>Side Chain pKa</td>
+                                <td>No ionizable group</td>
+                                <td>10.1-10.5 (phenolic OH)</td>
+                                <td>No ionizable group</td>
+                            </tr>
+                            <tr>
+                                <td>Redox Potential (V vs NHE)</td>
+                                <td>~1.0</td>
+                                <td>~0.93</td>
+                                <td>~2.0</td>
+                            </tr>
+                            <tr>
+                                <td>Post-Translational Mods</td>
+                                <td>Oxidation, Cross-linking</td>
+                                <td>Phosphorylation, Nitration</td>
+                                <td>Hydroxylation (to Tyr)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="visual-comparison">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Visual Property Comparison</h2>
+                    <p>Interactive charts comparing key biophysical parameters</p>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Fluorescence Properties Comparison</h3>
+                        <div class="chart-container">
+                            <canvas id="fluorescenceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Energy Transfer Capabilities</h3>
+                        <div class="chart-container">
+                            <canvas id="energyTransferChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Spectral Properties</h3>
+                        <div class="chart-container">
+                            <canvas id="spectralChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Abundance and Conservation</h3>
+                        <div class="chart-container">
+                            <canvas id="abundanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="energy-network-analysis">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Aromatic Energy Network Analysis</h2>
+                    <p>How the three residues work together in protein energy transport networks</p>
+                </div>
+                
+                <div class="network-content">
+                    <div class="network-diagram">
+                        <div class="network-nodes">
+                            <div class="node phe-node" data-residue="Phe">
+                                <div class="node-label">Phe</div>
+                                <div class="node-role">Primary Donor</div>
+                            </div>
+                            <div class="node tyr-node" data-residue="Tyr">
+                                <div class="node-label">Tyr</div>
+                                <div class="node-role">Intermediate</div>
+                            </div>
+                            <div class="node trp-node" data-residue="Trp">
+                                <div class="node-label">Trp</div>
+                                <div class="node-role">Final Acceptor</div>
+                            </div>
+                        </div>
+                        <div class="network-connections">
+                            <div class="connection phe-tyr">
+                                <div class="arrow-label">R₀ ≈ 15 Å</div>
+                            </div>
+                            <div class="connection tyr-trp">
+                                <div class="arrow-label">R₀ ≈ 20 Å</div>
+                            </div>
+                            <div class="connection phe-trp">
+                                <div class="arrow-label">R₀ ≈ 13 Å</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="network-analysis">
+                        <div class="analysis-card">
+                            <h3>Energy Cascade Direction</h3>
+                            <p>The typical energy flow in aromatic networks follows:</p>
+                            <div class="energy-flow">
+                                <div class="flow-step">
+                                    <span class="residue-name">Phe</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="flow-description">High-energy UV absorption</span>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="residue-name">Tyr</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="flow-description">Intermediate energy transfer</span>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="residue-name">Trp</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span class="flow-description">Final energy sink/emission</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>Network Efficiency Factors</h3>
+                            <ul class="efficiency-factors">
+                                <li><strong>Distance:</strong> Optimal spacing 10-25 Å for efficient FRET</li>
+                                <li><strong>Orientation:</strong> κ² factor affects transfer efficiency</li>
+                                <li><strong>Spectral Overlap:</strong> Donor emission must overlap acceptor absorption</li>
+                                <li><strong>Environmental Factors:</strong> pH, polarity, and quenching agents</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>Biological Implications</h3>
+                            <ul class="biological-implications">
+                                <li><strong>Photoprotection:</strong> Aromatic networks dissipate harmful UV energy</li>
+                                <li><strong>Signal Transduction:</strong> Energy transfer can trigger conformational changes</li>
+                                <li><strong>Protein Folding:</strong> Aromatic interactions guide folding pathways</li>
+                                <li><strong>Quantum Effects:</strong> Potential for coherent energy transport</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="research-applications">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Comparative Research Applications</h2>
+                    <p>Choosing the right aromatic residue for specific research applications</p>
+                </div>
+                
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-header">
+                            <h3>Fluorescence Spectroscopy</h3>
+                            <div class="best-choice trp-choice">Best: Tryptophan</div>
+                        </div>
+                        <div class="application-content">
+                            <ul class="pros-cons">
+                                <li class="pro"><strong>Trp:</strong> Strong fluorescence, high quantum yield, environmentally sensitive</li>
+                                <li class="pro"><strong>Tyr:</strong> Moderate fluorescence, pH-sensitive</li>
+                                <li class="con"><strong>Phe:</strong> Very weak fluorescence, limited applications</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <div class="application-header">
+                            <h3>FRET Studies</h3>
+                            <div class="best-choice trp-choice">Best: Tryptophan</div>
+                        </div>
+                        <div class="application-content">
+                            <ul class="pros-cons">
+                                <li class="pro"><strong>Trp:</strong> Longest Förster radius, excellent donor</li>
+                                <li class="pro"><strong>Tyr:</strong> Good intermediate donor/acceptor</li>
+                                <li class="con"><strong>Phe:</strong> Short Förster radius, limited to close distances</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <div class="application-header">
+                            <h3>pH Sensing</h3>
+                            <div class="best-choice tyr-choice">Best: Tyrosine</div>
+                        </div>
+                        <div class="application-content">
+                            <ul class="pros-cons">
+                                <li class="pro"><strong>Tyr:</strong> pH-dependent fluorescence and absorption</li>
+                                <li class="con"><strong>Trp:</strong> Limited pH sensitivity</li>
+                                <li class="con"><strong>Phe:</strong> No pH sensitivity</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <div class="application-header">
+                            <h3>Structural Studies</h3>
+                            <div class="best-choice phe-choice">Best: Phenylalanine</div>
+                        </div>
+                        <div class="application-content">
+                            <ul class="pros-cons">
+                                <li class="pro"><strong>Phe:</strong> Purely structural, minimal spectroscopic interference</li>
+                                <li class="pro"><strong>Trp:</strong> Good for probing core environment</li>
+                                <li class="pro"><strong>Tyr:</strong> Surface accessibility studies</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Aromatic Energy Transport</h4>
+                    <p>A comprehensive research resource for understanding the role of aromatic amino acids in protein biophysics and quantum biology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tryptophan.html">Tryptophan</a></li>
+                        <li><a href="tyrosine.html">Tyrosine</a></li>
+                        <li><a href="phenylalanine.html">Phenylalanine</a></li>
+                        <li><a href="cofactors.html">Cofactors</a></li>
+                        <li><a href="references.html">References</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="https://www.ncbi.nlm.nih.gov/books" target="_blank">NCBI Bookshelf</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Aromatic Energy Transport Research. Educational and research purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fluorescence Properties Chart
+        const fluorescenceCtx = document.getElementById('fluorescenceChart').getContext('2d');
+        new Chart(fluorescenceCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Quantum Yield', 'Lifetime', 'Environmental Sensitivity', 'Molar Absorptivity', 'Transition Dipole'],
+                datasets: [{
+                    label: 'Tryptophan',
+                    data: [0.35, 6, 5, 6, 5],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgb(75, 192, 192)',
+                    pointBackgroundColor: 'rgb(75, 192, 192)'
+                }, {
+                    label: 'Tyrosine',
+                    data: [0.14, 4, 3, 3, 3],
+                    backgroundColor: 'rgba(255, 206, 86, 0.2)',
+                    borderColor: 'rgb(255, 206, 86)',
+                    pointBackgroundColor: 'rgb(255, 206, 86)'
+                }, {
+                    label: 'Phenylalanine',
+                    data: [0.04, 7, 1, 1, 2],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgb(54, 162, 235)',
+                    pointBackgroundColor: 'rgb(54, 162, 235)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 7
+                    }
+                }
+            }
+        });
+
+        // Energy Transfer Capabilities Chart
+        const energyCtx = document.getElementById('energyTransferChart').getContext('2d');
+        new Chart(energyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Förster Radius (Å)', 'Oscillator Strength', 'Spectral Overlap'],
+                datasets: [{
+                    label: 'Tryptophan',
+                    data: [23, 0.15, 5],
+                    backgroundColor: 'rgba(75, 192, 192, 0.8)'
+                }, {
+                    label: 'Tyrosine',
+                    data: [19, 0.08, 3],
+                    backgroundColor: 'rgba(255, 206, 86, 0.8)'
+                }, {
+                    label: 'Phenylalanine',
+                    data: [14, 0.02, 1],
+                    backgroundColor: 'rgba(54, 162, 235, 0.8)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Spectral Properties Chart
+        const spectralCtx = document.getElementById('spectralChart').getContext('2d');
+        new Chart(spectralCtx, {
+            type: 'line',
+            data: {
+                labels: ['250', '260', '270', '280', '290', '300', '310', '320', '330', '340', '350'],
+                datasets: [{
+                    label: 'Tryptophan',
+                    data: [20, 40, 60, 100, 80, 40, 20, 60, 80, 60, 40],
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.1
+                }, {
+                    label: 'Tyrosine',
+                    data: [10, 20, 40, 60, 40, 20, 80, 40, 20, 10, 5],
+                    borderColor: 'rgb(255, 206, 86)',
+                    backgroundColor: 'rgba(255, 206, 86, 0.1)',
+                    tension: 0.1
+                }, {
+                    label: 'Phenylalanine',
+                    data: [80, 100, 60, 20, 10, 5, 2, 1, 0, 0, 0],
+                    borderColor: 'rgb(54, 162, 235)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Absorption/Emission Spectra (Normalized)'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Wavelength (nm)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Relative Intensity'
+                        },
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Abundance and Conservation Chart
+        const abundanceCtx = document.getElementById('abundanceChart').getContext('2d');
+        new Chart(abundanceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tryptophan (1%)', 'Tyrosine (3%)', 'Phenylalanine (4%)', 'Other Aromatics'],
+                datasets: [{
+                    data: [1, 3, 4, 92],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(201, 203, 207, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgb(75, 192, 192)',
+                        'rgb(255, 206, 86)',
+                        'rgb(54, 162, 235)',
+                        'rgb(201, 203, 207)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Aromatic Amino Acid Abundance in Proteins'
+                    }
+                }
+            }
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Interactive network diagram
+        const nodes = document.querySelectorAll('.node');
+        nodes.forEach(node => {
+            node.addEventListener('mouseenter', function() {
+                this.classList.add('highlighted');
+            });
+            node.addEventListener('mouseleave', function() {
+                this.classList.remove('highlighted');
+            });
+        });
+    </script>
+</body>
+</html>
