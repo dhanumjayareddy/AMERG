@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Energy Diffusion Length as a Structural Biophenotype</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--darker);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-content {
+            color: var(--text);
+        }
+
+        /* Different card types */
+        .card-primary .card-icon {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        .card-secondary .card-icon {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary);
+        }
+
+        .card-success .card-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .card-warning .card-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .card-danger .card-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 1.5rem;
+            margin-right: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Blockquote */
+        .highlight-quote {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            position: relative;
+            font-size: 1.125rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .highlight-quote::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--darker);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            background: var(--border);
+            height: 0.5rem;
+            border-radius: 0.25rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 0.25rem;
+            transition: width 0.3s ease;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Special Elements */
+        .concept-flow {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .flow-step {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            margin: 0.5rem;
+            font-weight: 500;
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-badge">Research Project</div>
+                <h1>Electronic Energy Diffusion Length as a Structural Biophenotype</h1>
+                <p class="subtitle">Across the Protein Data Bank: A Systems-Level Photophysics Framework</p>
+                
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">180K+</span>
+                        <span class="stat-label">Proteins Analyzed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Transfer Mechanisms</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">7</span>
+                        <span class="stat-label">Research Directions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Energy Diffusion Project</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#core">Core Idea</a></li>
+                    <li><a href="#background">Background</a></li>
+                    <li><a href="#pipeline">Pipeline</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#hypothesis">Hypothesis</a></li>
+                    <li><a href="#directions">Directions</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            
+            <!-- Section 1: Core Idea -->
+            <section id="core" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">1️⃣</div>
+                    <h2 class="section-title">Core Idea</h2>
+                    <p class="section-subtitle">Shifting from photophysics to systems biology</p>
+                </div>
+
+                <div class="highlight-quote">
+                    Electronic energy diffusion length (LD) is a measurable structural biophenotype of proteins
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3 class="card-title">What This Means</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>LD is not just a photophysics quantity</li>
+                                <li>It encodes structural organization</li>
+                                <li>It reflects aromatic topology</li>
+                                <li>It may correlate with biological function, disease, and evolution</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-secondary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="card-title">Conceptual Leap</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>We are shifting diffusion length from:</p>
+                            <div class="code-block">
+                                "a photochemistry metric"
+                                ↓
+                                "a systems-level protein descriptor"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Scientific Background -->
+            <section id="background" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">2️⃣</div>
+                    <h2 class="section-title">Scientific Background</h2>
+                    <p class="section-subtitle">The foundation of our approach</p>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3 class="card-title">A. Aromatic Residues as Intrinsic Chromophores</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Proteins naturally contain:</p>
+                        <div class="grid grid-3">
+                            <div class="tag">Tryptophan (Trp)</div>
+                            <div class="tag">Tyrosine (Tyr)</div>
+                            <div class="tag">Phenylalanine (Phe)</div>
+                        </div>
+                        <p style="margin-top: 1rem;">These residues:</p>
+                        <ul class="feature-list">
+                            <li>Absorb UV light</li>
+                            <li>Enter excited singlet states</li>
+                            <li>Can transfer excitation energy to nearby aromatics</li>
+                        </ul>
+                        <p><strong>Thus proteins are intrinsic light-harvesting systems.</strong></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <h3 class="card-title">B.1 Förster Resonance Energy Transfer (FRET)</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>Dipole–dipole interaction</li>
+                                <li>Distance dependence: R⁻⁶</li>
+                                <li>Operates typically 1–10 nm</li>
+                                <li>Singlet state mediated</li>
+                                <li>Depends on spectral overlap + orientation factor</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="card-title">B.2 Dexter Energy Transfer (DET)</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>Electron exchange mechanism</li>
+                                <li>Requires wavefunction overlap</li>
+                                <li>Exponential distance decay</li>
+                                <li>Very short range (< 1 nm typically)</li>
+                            </ul>
+                            <p><strong>We simulate both mechanisms.</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Computational Pipeline -->
+            <section id="pipeline" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">3️⃣</div>
+                    <h2 class="section-title">What We Built Computationally</h2>
+                    <p class="section-subtitle">End-to-End Pipeline for Protein Energy Analysis</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="card-title">Step 1: Dataset</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>Entire RCSB PDB</li>
+                            <li>Mapped PDB IDs → UniProt IDs</li>
+                            <li>Extracted organism metadata</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3 class="card-title">Step 2: Structure Parsing</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>From each PDB:</p>
+                        <ul class="feature-list">
+                            <li>Extract atomic coordinates</li>
+                            <li>Identify aromatic residues</li>
+                            <li>Build adjacency matrix of aromatic centers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="card-title">Step 3: Transfer Rate Calculation</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>For every aromatic pair:</p>
+                        <ul class="feature-list">
+                            <li>Compute distance</li>
+                            <li>Compute FRET rate</li>
+                            <li>Compute DET rate</li>
+                            <li>Apply lifetime cut-off</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <h3 class="card-title">Step 4: Kinetic Monte Carlo Simulation</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>Randomly propagate excitation</li>
+                            <li>Track hop-by-hop migration</li>
+                            <li>Repeat many trajectories</li>
+                            <li>Estimate mean squared displacement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-ruler"></i>
+                        </div>
+                        <h3 class="card-title">Step 5: Diffusion Length Estimation</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="code-block">
+                            L_D = √(D × τ)
+                        </div>
+                        <p>Where:</p>
+                        <ul class="feature-list">
+                            <li>D = effective diffusion coefficient</li>
+                            <li>τ = fluorescence lifetime</li>
+                        </ul>
+                        <p><strong>Each protein → single LD value (for FRET and DET separately)</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Results -->
+            <section id="results" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">4️⃣</div>
+                    <h2 class="section-title">Results So Far</h2>
+                    <p class="section-subtitle">Key findings from our analysis</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="card-title">1. Global Distribution Across PDB</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>Most proteins: very small LD</li>
+                            <li>Few proteins: long-tailed distribution</li>
+                            <li>Suggests rare structural organization supports migration</li>
+                        </ul>
+                        <p><strong>Observation:</strong> Diffusion length is not uniformly distributed — it is structured.</p>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="card-title">2. Dimensionality Effects</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Energy migration depends on aromatic topology:</p>
+                        <div class="grid grid-3">
+                            <div class="tag">1D (linear chains)</div>
+                            <div class="tag">2D (sheet-like networks)</div>
+                            <div class="tag">3D (dense packing)</div>
+                        </div>
+                        <p style="margin-top: 1rem;"><strong>Preliminary insight:</strong> Higher-dimensional aromatic packing → larger LD.</p>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="card-title">3. FRET vs DET</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Observation:</strong></p>
+                        <ul class="feature-list">
+                            <li>FRET diffusion lengths generally exceed DET</li>
+                            <li>Reason:
+                                <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                                    <li>Longer range interaction</li>
+                                    <li>Less strict overlap requirement</li>
+                                    <li>More connected hopping networks</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p>DET is more local and restricted.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Biological Hypothesis -->
+            <section id="hypothesis" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">5️⃣</div>
+                    <h2 class="section-title">Biological Hypothesis Expansion</h2>
+                    <p class="section-subtitle">Where the project becomes deeper</p>
+                </div>
+
+                <div class="highlight-quote">
+                    Does diffusion length correlate with biological phenotype?
+                </div>
+            </section>
+
+            <!-- Section 6: Research Directions -->
+            <section id="directions" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">6️⃣</div>
+                    <h2 class="section-title">Directions We Have Explored</h2>
+                    <p class="section-subtitle">Seven major research avenues</p>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3 class="card-title">A. Organism-Level Comparison</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>Homo sapiens vs all organisms</li>
+                                <li>Mean LD comparison</li>
+                                <li>Distributional differences</li>
+                            </ul>
+                            <p><strong>Goal:</strong> See if evolutionary complexity correlates with aromatic network organization.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-th-large"></i>
+                            </div>
+                            <h3 class="card-title">B. Functional Class Analysis</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>Cluster proteins by:</p>
+                            <div class="grid grid-2">
+                                <div class="tag">Enzymes</div>
+                                <div class="tag">Structural proteins</div>
+                                <div class="tag">Transport proteins</div>
+                                <div class="tag">Signaling proteins</div>
+                                <div class="tag">Cytoskeletal proteins</div>
+                            </div>
+                            <p style="margin-top: 1rem;"><strong>Question:</strong> Do certain biochemical roles require extended energy migration?</p>
+                            <p><strong>Hypothesis:</strong> Cytoskeletal polymers (microtubules) → high LD.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-virus"></i>
+                        </div>
+                        <h3 class="card-title">C. Disease Association (Current Major Direction)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Plan:</strong></p>
+                        <ol style="margin-left: 1rem;">
+                            <li>Map proteins → disease annotations</li>
+                            <li>Cluster by disease category</li>
+                            <li>Compare LD distributions</li>
+                        </ol>
+                        <p style="margin-top: 1rem;"><strong>We are asking:</strong></p>
+                        <ul class="feature-list">
+                            <li>Do disease-associated proteins show distinct LD?</li>
+                            <li>Is LD predictive of disease class?</li>
+                            <li>Do oncogenic proteins cluster in LD space?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-secondary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-skull-crossbones"></i>
+                            </div>
+                            <h3 class="card-title">D. Virulence Correlation</h3>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Advanced hypothesis:</strong></p>
+                            <p>For pathogenic organisms:</p>
+                            <ul class="feature-list">
+                                <li>Extract virulence score</li>
+                                <li>Compare against LD</li>
+                                <li>Test correlation</li>
+                            </ul>
+                            <p><strong>Possible logic:</strong> More structurally coordinated proteins → higher energy transport → signaling efficiency → virulence advantage?</p>
+                            <p><em>Still exploratory.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3 class="card-title">E. Mortality vs Diffusion Length</h3>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>More ambitious:</strong></p>
+                            <ul class="feature-list">
+                                <li>Map diseases → mortality statistics</li>
+                                <li>Compute mean LD of associated proteins</li>
+                                <li>Look for correlation</li>
+                            </ul>
+                            <p>This tests whether LD reflects systemic biological severity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-shapes"></i>
+                            </div>
+                            <h3 class="card-title">F. Structural Class vs LD</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>Cluster by:</p>
+                            <div class="grid grid-2">
+                                <div class="tag">Alpha proteins</div>
+                                <div class="tag">Beta proteins</div>
+                                <div class="tag">Alpha/Beta</div>
+                                <div class="tag">Membrane proteins</div>
+                                <div class="tag">Fibrous proteins</div>
+                            </div>
+                            <p style="margin-top: 1rem;"><strong>Hypothesis:</strong> Dense β-sheet packing may support more hopping paths.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3 class="card-title">G. Biochemical Properties vs LD</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>Test correlation with:</p>
+                            <ul class="feature-list">
+                                <li>Protein length</li>
+                                <li>Aromatic density</li>
+                                <li>Hydrophobicity</li>
+                                <li>pI</li>
+                                <li>Subcellular localization</li>
+                            </ul>
+                            <p>This connects LD to classic biochemical descriptors.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Conceptual Model -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">7️⃣</div>
+                    <h2 class="section-title">Conceptual Model</h2>
+                    <p class="section-subtitle">How we think about the project</p>
+                </div>
+
+                <div class="concept-flow">
+                    <div class="flow-step">Primary sequence</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">3D structure</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">Aromatic topology</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">Energy transfer network</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">Diffusion length (LD)</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">Functional constraint</div>
+                    <span class="flow-arrow">↓</span>
+                    <div class="flow-step">Disease phenotype</div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 2rem; font-style: italic; color: var(--text-light);">
+                    LD acts as an intermediate emergent property.
+                </p>
+            </section>
+
+            <!-- Section 8: Scientific Importance -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">8️⃣</div>
+                    <h2 class="section-title">Why This Matters Scientifically</h2>
+                    <p class="section-subtitle">The broader impact of our work</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3 class="card-title">This project attempts to:</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>Bridge photophysics and structural biology</li>
+                            <li>Introduce a new quantitative descriptor for proteins</li>
+                            <li>Use full PDB scale statistics</li>
+                            <li>Move beyond case studies (like microtubules)</li>
+                        </ul>
+                        <p><strong>It is systems-level photophysics.</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9: Challenges -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">9️⃣</div>
+                    <h2 class="section-title">Current Challenges</h2>
+                    <p class="section-subtitle">Obstacles we need to overcome</p>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="card-title">Key Challenges</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;">
+                            <li>Diffusion lengths are small on average</li>
+                            <li>Biological relevance needs statistical strength</li>
+                            <li>Need careful normalization (protein size bias)</li>
+                            <li>Disease annotation mapping complexity</li>
+                            <li>Virulence/mortality data integration difficulty</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 10: Technical Upgrades -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">🔟</div>
+                    <h2 class="section-title">Next Technical Upgrades</h2>
+                    <p class="section-subtitle">What we should implement next</p>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="card-title">Technical Roadmap</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>Size-normalized LD</li>
+                            <li>Aromatic network graph metrics</li>
+                            <li>Percolation threshold analysis</li>
+                            <li>Clustering in multidimensional feature space</li>
+                            <li>PCA on LD + biochemical features</li>
+                            <li>Machine learning classifier for disease vs non-disease</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 11: Long-Term Vision -->
+            <section id="vision" class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">1️⃣1️⃣</div>
+                    <h2 class="section-title">Long-Term Vision</h2>
+                    <p class="section-subtitle">Where this could evolve</p>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="card-title">Future Possibilities</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>This could evolve into:</p>
+                        <ul class="feature-list">
+                            <li>A public database of diffusion lengths</li>
+                            <li>A web portal</li>
+                            <li>A structural annotation layer on PDB</li>
+                            <li>A predictive model from sequence alone</li>
+                            <li>A Nature Communications–level framework if disease link is strong</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 12: Big Question -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">1️⃣2️⃣</div>
+                    <h2 class="section-title">The Big Scientific Question</h2>
+                    <p class="section-subtitle">What we're really asking</p>
+                </div>
+
+                <div class="highlight-quote">
+                    Is electronic energy migration an accidental property of proteins, or an evolutionarily shaped feature linked to biological function?
+                </div>
+                
+                <p style="text-align: center; margin-top: 2rem;">
+                    If correlation with disease, virulence, or structural class emerges — this becomes very powerful.
+                </p>
+            </section>
+
+            <!-- Section 13: Your Position -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">1️⃣3️⃣</div>
+                    <h2 class="section-title">Your Unique Position in This Project</h2>
+                    <p class="section-subtitle">Why this work is conceptually advanced</p>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-times"></i>
+                            </div>
+                            <h3 class="card-title">You are NOT just:</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>Running simulations</li>
+                                <li>Parsing PDB</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <h3 class="card-title">You ARE:</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul class="feature-list">
+                                <li>Defining a new protein phenotype</li>
+                                <li>Scaling photophysics to proteome level</li>
+                                <li>Building structure–energy–function mapping</li>
+                            </ul>
+                            <p><strong>That is conceptually advanced.</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- References Section -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">References</h2>
+                    <p class="section-subtitle">Key scientific literature supporting this work</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="card-title">Energy Transfer Theory & Photosynthesis</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;">
+                            <li>Croce, R.; van Amerongen, H. Natural strategies for photosynthetic light harvesting. <em>Nat. Chem. Biol.</em> <strong>2014</strong>, <em>10</em>, 492–501.</li>
+                            <li>McDermott, G.; Prince, S. M.; Freer, A. A.; Hawthornthwaite-Lawless, A. M.; Papiz, M. Z.; Cogdell, R. J.; Isaacs, N. W. Crystal structure of an integral membrane light-harvesting complex from photosynthetic bacteria. <em>Nature</em> <strong>1995</strong>, <em>374</em>, 517–521.</li>
+                            <li>van Grondelle, R.; Novoderezhkin, V. I. Energy transfer in photosynthesis: experimental insights and quantitative models. <em>Phys. Chem. Chem. Phys.</em> <strong>2010</strong>, <em>12</em>, 7352–7365.</li>
+                            <li>Bennett, D. I. G.; Amarnath, K.; Schneider, A. R.; Fleming, G. R. Multiscale model of light harvesting by photosystem II in plants. <em>Proc. Natl. Acad. Sci. U.S.A.</em> <strong>2016</strong>, <em>113</em>, 1156–1161.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <h3 class="card-title">FRET & Dexter Energy Transfer</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;" start="5">
+                            <li>Förster, T. Zwischenmolekulare Energiewanderung und Fluoreszenz. <em>Ann. Phys.</em> <strong>1948</strong>, <em>437</em>(1–2), 55–75.</li>
+                            <li>Lakowicz, J. R. <em>Principles of Fluorescence Spectroscopy</em>, 3rd ed.; Springer: New York, 2006.</li>
+                            <li>Dexter, D. L. A Theory of Sensitized Luminescence in Solids. <em>J. Chem. Phys.</em> <strong>1953</strong>, <em>21</em>, 836–850.</li>
+                            <li>Skourtis, S. S.; Liu, C.; Antoniou, P.; Virshup, A.; Beratan, D. N. Dexter energy-transfer pathways. <em>Proc. Natl. Acad. Sci. U.S.A.</em> <strong>2016</strong>, <em>113</em>, 8115–8120.</li>
+                            <li>Bai, S.; Zhang, P.; Beratan, D. N. Predicting Dexter Energy Transfer Interactions from Molecular Orbital Overlaps. <em>J. Phys. Chem. C</em> <strong>2020</strong>, <em>124</em>, 18099–18109.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3 class="card-title">UVR8 Photoreception & Tryptophan Networks</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;" start="10">
+                            <li>Rizzini, L.; Favory, J.-J.; Cloix, C.; Faggionato, D.; O'Hara, A.; Kaiserli, E.; Baumeister, R.; Schäfer, E.; Nagy, F.; Jenkins, G. I.; Ulm, R. Perception of UV-B by the Arabidopsis UVR8 protein. <em>Science</em> <strong>2011</strong>, <em>332</em>, 103–106.</li>
+                            <li>Tilbrook, K.; Arongaus, A. B.; Binkert, M.; Heijde, M.; Yin, R.; Ulm, R. The UVR8 UV-B photoreceptor: perception, signaling and response. <em>Arabidopsis Book</em> <strong>2013</strong>, <em>11</em>, e0164.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="card-title">Microtubules & Quantum Biological Transport</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;" start="12">
+                            <li>Kalra, A. P.; Benny, A.; Travis, S. M.; Zizzi, E. A.; Morales-Sanchez, A.; Oblinsky, D. G.; Scholes, G. D.; <em>et al.</em> Electronic Energy Migration in Microtubules. <em>ACS Cent. Sci.</em> <strong>2023</strong>, <em>9</em>, 352–361.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="card-title">Databases & Resources</h3>
+                    </div>
+                    <div class="card-content">
+                        <ol style="margin-left: 1rem;" start="13">
+                            <li>Berman, H. M.; Westbrook, J.; Feng, Z.; Gilliland, G.; Bhat, T. N.; Weissig, H.; Shindyalov, I. N.; Bourne, P. E. The Protein Data Bank. <em>Nucleic Acids Res.</em> <strong>2000</strong>, <em>28</em>, 235–242.</li>
+                            <li>The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2023. <em>Nucleic Acids Res.</em> <strong>2023</strong>, <em>51</em>(D1), D523–D531.</li>
+                        </ol>
+                        <p style="margin-top: 1rem;"><strong>Note:</strong> Kurian2025 - Could not be conclusively mapped from available literature. Please provide specific DOI or publication details for proper citation.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Energy Diffusion Project</h3>
+                    <p>A comprehensive research framework for understanding electronic energy migration in proteins as a structural biophenotype.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#core">Core Idea</a></li>
+                        <li><a href="#pipeline">Computational Pipeline</a></li>
+                        <li><a href="#results">Results</a></li>
+                        <li><a href="#directions">Research Directions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="https://www.rcsb.org" target="_blank">RCSB PDB</a></li>
+                        <li><a href="https://www.uniprot.org" target="_blank">UniProt</a></li>
+                        <li><a href="index.html">Main Project</a></li>
+                        <li><a href="references.html">Full References</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Electronic Energy Diffusion Length Project. Structural Systems Biology Framework.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

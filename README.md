@@ -23,6 +23,7 @@ AMERG/
 ├── comparison.html         # Comparative analysis of all residues
 ├── tools.html              # Computational tools and methods
 ├── references.html         # Scientific references and resources
+├── project.html            # Energy diffusion length as structural biophenotype
 ├── style.css               # Comprehensive styling
 └── tools/                  # Individual tool documentation
     ├── gaussian.html
@@ -50,6 +51,7 @@ AMERG/
 2. **Protein Engineering**: Design of novel fluorescent proteins and biosensors
 3. **Drug Design**: Exploiting aromatic interactions for improved binding
 4. **Single-Molecule Spectroscopy**: Studying protein folding dynamics
+5. **Energy Diffusion Length Analysis**: Quantifying aromatic energy migration as structural biophenotype
 
 ## 🛠️ Technologies Used
 
@@ -113,7 +115,8 @@ The project includes documentation for various computational chemistry and bioph
 3. Study **cofactor interactions** in energy transfer
 4. Use **comparison page** for side-by-side analysis
 5. Review **computational tools** for practical applications
-6. Consult **references** for further reading
+6. Explore **energy diffusion length** research framework (`project.html`)
+7. Consult **references** for further reading
 
 ### Key Concepts Covered
 - Förster Resonance Energy Transfer (FRET)
@@ -121,6 +124,8 @@ The project includes documentation for various computational chemistry and bioph
 - Protein folding and stability
 - Spectroscopic properties of aromatic residues
 - Computational methods for biophysical analysis
+- Energy diffusion length as structural biophenotype
+- Disease correlation with aromatic network properties
 
 ## 🎯 Target Audience
 
