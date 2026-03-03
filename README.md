@@ -1,4 +1,4 @@
-# AMERG - Aromatic Residues in Proteins: Biochemical and Energy Transport Perspectives
+# AromaBio - Aromatic Residues in Proteins: Biochemical and Energy Transport Perspectives
 
 A comprehensive educational and research resource exploring the fundamental role of aromatic amino acids and essential cofactors in protein structure, function, and quantum biological energy transport mechanisms.
 
@@ -14,7 +14,7 @@ This project provides an in-depth analysis of aromatic residues (Tryptophan, Tyr
 ## 📁 Project Structure
 
 ```
-AMERG/
+AromaBio/
 ├── index.html              # Main landing page with overview
 ├── tryptophan.html         # Detailed Tryptophan analysis
 ├── tyrosine.html           # Detailed Tyrosine analysis  
@@ -71,7 +71,7 @@ AMERG/
 1. Clone or download the repository:
    ```bash
    git clone <repository-url>
-   cd AMERG
+   cd AromaBio
    ```
 
 2. Open `index.html` in your web browser:

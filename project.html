@@ -539,7 +539,7 @@
             <div class="nav-content">
                 <div class="nav-logo">
                     <i class="fas fa-atom"></i>
-                    <span>Energy Diffusion Project</span>
+                    <span>AromaBio</span>
                 </div>
                 <ul class="nav-links">
                     <li><a href="#core">Core Idea</a></li>
@@ -1091,10 +1091,146 @@
                 </div>
             </section>
 
-            <!-- Section 10: Technical Upgrades -->
+            <!-- Section 10: Statistical Rigor & Normalization -->
             <section class="section fade-in">
                 <div class="section-header">
                     <div class="section-number">🔟</div>
+                    <h2 class="section-title">Statistical Rigor & Normalization</h2>
+                    <p class="section-subtitle">Critical controls for biophenotype validation</p>
+                </div>
+
+                <div class="highlight-quote">
+                    <h3>The core question: Does LD contain information beyond aromatic density and protein size?</h3>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3 class="card-title">Critical Control Analysis</h3>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Essential regression model:</strong></p>
+                            <div class="formula-box">
+                                LD ~ β₀ + β₁·aromatic_density + β₂·protein_length + β₃·fold_class + ε
+                            </div>
+                            
+                            <p><strong>Key questions:</strong></p>
+                            <ul class="feature-list">
+                                <li>Does β₁ remain significant after controlling for β₂?</li>
+                                <li>What fraction of LD variance is explained by size vs. topology?</li>
+                                <li>Are there proteins with unexpectedly high/low LD given their composition?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-warning">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3 class="card-title">Size-Normalized LD Metrics</h3>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Proposed normalizations:</strong></p>
+                            <div class="formula-box">
+                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                    # Power-law normalization<br>
+                                    LD_normalized = LD / (N_aromatic)^α<br><br>
+                                    
+                                    # Square-root scaling (default)<br>
+                                    LD_normalized = LD / √(N_aromatic)<br><br>
+                                    
+                                    # Protein length control<br>
+                                    LD_normalized = LD / (protein_length)^β
+                                </div>
+                            </div>
+                            
+                            <p><strong>Validation approach:</strong></p>
+                            <ul class="feature-list">
+                                <li>Fit scaling parameters α, β using regression</li>
+                                <li>Test residual correlations with biological properties</li>
+                                <li>Compare to random network models</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="card-title">Bootstrap Confidence Intervals</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Implementation for robust LD estimation:</strong></p>
+                        <div class="formula-box">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                def bootstrap_ld(protein_structure, n_bootstrap=1000):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;ld_values = []<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;for i in range(n_bootstrap):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Resample aromatic positions with noise<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sampled_structure = add_structural_noise(protein_structure)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ld_sample = calculate_diffusion_length(sampled_structure)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ld_values.append(ld_sample)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return np.percentile(ld_values, [2.5, 50, 97.5])
+                            </div>
+                        </div>
+                        
+                        <p><strong>Benefits:</strong></p>
+                        <ul class="feature-list">
+                            <li>Quantifies uncertainty in LD estimates</li>
+                            <li>Accounts for structural flexibility and measurement error</li>
+                            <li>Enables statistical comparison between proteins</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <h3 class="card-title">Permutation Testing for Disease Clusters</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Testing disease association significance:</strong></p>
+                        <div class="formula-box">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                def permutation_test(ld_values, disease_labels, n_perm=10000):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Observed statistic<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;observed_stat = calculate_group_difference(ld_values, disease_labels)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Permutation distribution<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;perm_stats = []<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;for i in range(n_perm):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shuffled_labels = np.random.permutation(disease_labels)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perm_stat = calculate_group_difference(ld_values, shuffled_labels)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perm_stats.append(perm_stat)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# P-value calculation<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;p_value = np.mean(perm_stats >= observed_stat)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return observed_stat, p_value
+                            </div>
+                        </div>
+                        
+                        <p><strong>Controls for:</strong></p>
+                        <ul class="feature-list">
+                            <li>Protein family clustering bias</li>
+                            <li>Annotation database bias</li>
+                            <li>Multiple hypothesis testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 11: Technical Upgrades -->
+            <section class="section fade-in">
+                <div class="section-header">
+                    <div class="section-number">1️⃣1️⃣</div>
                     <h2 class="section-title">Next Technical Upgrades</h2>
                     <p class="section-subtitle">What we should implement next</p>
                 </div>
@@ -1114,6 +1250,53 @@
                             <li>Clustering in multidimensional feature space</li>
                             <li>PCA on LD + biochemical features</li>
                             <li>Machine learning classifier for disease vs non-disease</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="card-title">Predictive Modeling Framework</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Machine Learning Approach:</strong></p>
+                        <div class="formula-box">
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                # Feature engineering for LD prediction<br>
+                                features = [<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'aromatic_density',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'protein_length',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'secondary_structure_composition',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'solvent_accessible_surface_area',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'fold_class',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'network_clustering_coefficient',<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;'aromatic_centrality_metrics'<br>
+                                ]<br><br>
+                                
+                                # Model training with cross-validation<br>
+                                model = RandomForestRegressor(n_estimators=1000)<br>
+                                cv_scores = cross_val_score(model, X, y, cv=5)<br>
+                                feature_importance = model.feature_importances_
+                            </div>
+                        </div>
+                        
+                        <p><strong>Key objectives:</strong></p>
+                        <ul class="feature-list">
+                            <li>Predict LD from structural features alone</li>
+                            <li>Identify most important structural determinants</li>
+                            <li>Discover proteins with unexpected LD values</li>
+                            <li>Enable sequence-to-LD prediction for novel proteins</li>
+                        </ul>
+                        
+                        <p><strong>Validation strategy:</strong></p>
+                        <ul class="feature-list">
+                            <li>5-fold cross-validation on training set</li>
+                            <li>Independent test set from different protein families</li>
+                            <li>Comparison to physics-based calculations</li>
+                            <li>Uncertainty quantification using ensemble methods</li>
                         </ul>
                     </div>
                 </div>

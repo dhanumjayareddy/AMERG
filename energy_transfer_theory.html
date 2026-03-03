@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Transfer Theory: FRET, DET, and Quantum Mechanisms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--darker);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .card-content {
+            color: var(--text);
+        }
+
+        /* Different card types */
+        .card-primary .card-icon {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        .card-secondary .card-icon {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary);
+        }
+
+        .card-success .card-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .card-warning .card-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .card-danger .card-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: var(--darker);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .formula-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Parameter Table */
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .param-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .param-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .param-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .param-table tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .comparison-table th {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .param-table, .comparison-table {
+                font-size: 0.875rem;
+            }
+
+            .param-table th, .param-table td,
+            .comparison-table th, .comparison-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Math Display */
+        .math-display {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(59, 130, 246, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Parameter Definition */
+        .param-def {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0.25rem;
+        }
+
+        .param-def strong {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Special Note */
+        .special-note {
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .special-note::before {
+            content: '⚠️';
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-badge">Comprehensive Theory Guide</div>
+                <h1>Energy Transfer Theory</h1>
+                <p class="subtitle">FRET, Dexter Energy Transfer, and Quantum Mechanical Foundations</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-logo">
+                    <i class="fas fa-atom"></i>
+                    <span>AromaBio</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#fret">FRET Theory</a></li>
+                    <li><a href="#dexter">Dexter Transfer</a></li>
+                    <li><a href="#quantum">Quantum Foundation</a></li>
+                    <li><a href="#comparison">Comparison</a></li>
+                    <li><a href="#applications">Applications</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            
+            <!-- Introduction Section -->
+            <section id="introduction" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Introduction to Energy Transfer</h2>
+                    <p class="section-subtitle">Fundamental mechanisms of electronic energy migration in molecular systems</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Energy transfer is the process by which an excited molecule (donor) transfers its excitation energy to a nearby molecule (acceptor) without photon emission.</h3>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <h3 class="card-title">Key Mechanisms</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li><strong>Förster Resonance Energy Transfer (FRET)</strong> - Long-range dipole-dipole coupling</li>
+                                <li><strong>Dexter Energy Transfer (DET)</strong> - Short-range electron exchange</li>
+                                <li><strong>Radiative Energy Transfer</strong> - Photon emission and reabsorption</li>
+                                <li><strong>Quantum Coherent Transfer</strong> - Wave-like energy propagation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-secondary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-ruler"></i>
+                            </div>
+                            <h3 class="card-title">Distance Dependence</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="formula-box">
+                                <div class="formula-title">Distance Range Comparison</div>
+                                FRET: 1-10 nm (R⁻⁶ dependence)<br>
+                                DET: <1 nm (exponential decay)<br>
+                                Radiative: >10 nm (no distance limit)<br>
+                                Coherent: Variable (quantum effects)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRET Theory Section -->
+            <section id="fret" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Förster Resonance Energy Transfer (FRET)</h2>
+                    <p class="section-subtitle">Long-range dipole-dipole coupling mechanism</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="card-title">Fundamental Principle</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>FRET is a non-radiative energy transfer mechanism where energy is transferred from an excited donor molecule to a ground-state acceptor molecule through dipole-dipole coupling. The process requires:</p>
+                        <ul>
+                            <li>Spectral overlap between donor emission and acceptor absorption</li>
+                            <li>Proper orientation of transition dipole moments</li>
+                            <li>Distance within the Förster radius range (1-10 nm)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="card-title">FRET Efficiency Formula</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">FRET Efficiency (E)</div>
+                            E = k_ET / (k_f + k_ET + Σk_i)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>E</strong> - FRET efficiency (dimensionless, 0 to 1)<br>
+                            <strong>k_ET</strong> - Energy transfer rate constant (s⁻¹)<br>
+                            <strong>k_f</strong> - Radiative decay rate (fluorescence) (s⁻¹)<br>
+                            <strong>Σk_i</strong> - Sum of all non-radiative decay rates (s⁻¹)
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Distance-Dependent Efficiency</div>
+                            E = 1 / (1 + (r/R₀)⁶)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>r</strong> - Distance between donor and acceptor (nm)<br>
+                            <strong>R₀</strong> - Förster distance (nm), where E = 0.5
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h3 class="card-title">Förster Distance (R₀) Formula</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">Complete Förster Distance Equation</div>
+                            R₀⁶ = (8.79 × 10⁻²⁵) × (κ² × n⁻⁴ × Φ_D × J)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>R₀</strong> - Förster distance (cm)<br>
+                            <strong>κ²</strong> - Orientation factor (dimensionless)<br>
+                            <strong>n</strong> - Refractive index of medium (dimensionless)<br>
+                            <strong>Φ_D</strong> - Donor quantum yield (dimensionless)<br>
+                            <strong>J</strong> - Spectral overlap integral (M⁻¹cm³nm⁴)
+                        </div>
+
+                        <div class="special-note">
+                            <strong>⚠️ Dielectric Environment Considerations:</strong> In protein environments, the refractive index is not uniform. Critical considerations:
+                            <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                <li><strong>Protein interior:</strong> n ≈ 1.4-1.5 (low dielectric, ε ≈ 2-4)</li>
+                                <li><strong>Solvent-exposed regions:</strong> n ≈ 1.33 (water, ε ≈ 80)</li>
+                                <li><strong>Interface effects:</strong> Gradual dielectric transition affects coupling strength</li>
+                                <li><strong>Anisotropic environments:</strong> Different refractive indices along different axes</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Dielectric Mapping Implementation</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                def calculate_local_refractive_index(position, protein_structure):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Calculate distance to protein surface<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;dist_to_surface = distance_to_molecular_surface(position)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Smooth transition between interior and exterior<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;if dist_to_surface < 0:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1.45  # Protein interior<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;elif dist_to_surface > 5.0:  # Ångström<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1.33  # Water<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;else:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Smooth interpolation<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alpha = dist_to_surface / 5.0<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1.45 * (1-alpha) + 1.33 * alpha
+                            </div>
+                        </div>
+
+                        <div class="special-note">
+                            <strong>Units Note:</strong> When using R₀ in Å (10⁻¹⁰ m), the equation becomes:<br>
+                            R₀⁶ = (9000 × ln(10) × κ² × Φ_D × J) / (128 × π⁵ × n⁴ × N_A)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3 class="card-title">Orientation Factor (κ²)</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">Orientation Factor Equation</div>
+                            κ² = [μ̂_D · μ̂_A - 3(μ̂_D · R̂)(μ̂_A · R̂)]²
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>μ̂_D</strong> - Unit vector of donor transition dipole moment<br>
+                            <strong>μ̂_A</strong> - Unit vector of acceptor transition dipole moment<br>
+                            <strong>R̂</strong> - Unit vector connecting donor to acceptor
+                        </div>
+
+                        <h4>Common κ² Values:</h4>
+                        <table class="param-table">
+                            <tr>
+                                <th>Orientation</th>
+                                <th>κ² Value</th>
+                                <th>Description</th>
+                            </tr>
+                            <tr>
+                                <td>Isotropic (dynamic averaging)</td>
+                                <td>2/3</td>
+                                <td>Both dipoles rotate freely during excited state lifetime</td>
+                            </tr>
+                            <tr>
+                                <td>Parallel dipoles</td>
+                                <td>4</td>
+                                <td>Maximum coupling</td>
+                            </tr>
+                            <tr>
+                                <td>Perpendicular dipoles</td>
+                                <td>0</td>
+                                <td>No coupling</td>
+                            </tr>
+                            <tr>
+                                <td>Collinear</td>
+                                <td>1/3</td>
+                                <td>Dipoles aligned along connection axis</td>
+                            </tr>
+                        </table>
+
+                        <div class="special-note">
+                            <strong>⚠️ Critical Implementation Note:</strong> In protein environments, assuming isotropic averaging (κ² = 2/3) is often invalid due to structural constraints. Proper κ² calculation requires:
+                            <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                <li>Extracting aromatic ring plane orientations from PDB coordinates</li>
+                                <li>Calculating transition dipole moment vectors from quantum chemical calculations or empirical models</li>
+                                <li>Computing relative orientations for each donor-acceptor pair</li>
+                                <li>Accounting for side-chain flexibility within the excited state lifetime</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Structural κ² Implementation</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                # Python pseudocode for structural κ² calculation<br>
+                                def calculate_kappa_squared(donor_coords, acceptor_coords):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Extract aromatic ring planes<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;donor_normal = get_ring_plane_normal(donor_coords)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;acceptor_normal = get_ring_plane_normal(acceptor_coords)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Calculate transition dipole directions<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;mu_donor = estimate_transition_dipole(donor_normal)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;mu_acceptor = estimate_transition_dipole(acceptor_normal)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Calculate distance vector<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;r_vec = acceptor_coords - donor_coords<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;r_hat = r_vec / np.linalg.norm(r_vec)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Apply orientation factor formula<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;kappa_squared = (np.dot(mu_donor, mu_acceptor) -<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 * np.dot(mu_donor, r_hat) * np.dot(mu_acceptor, r_hat))**2<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return kappa_squared
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <h3 class="card-title">Spectral Overlap Integral (J)</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">Overlap Integral Definition</div>
+                            J = ∫ F_D(λ) × ε_A(λ) × λ⁴ dλ
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>F_D(λ)</strong> - Donor fluorescence intensity at wavelength λ (normalized)<br>
+                            <strong>ε_A(λ)</strong> - Acceptor molar extinction coefficient at wavelength λ (M⁻¹cm⁻¹)<br>
+                            <strong>λ</strong> - Wavelength (nm)<br>
+                            <strong>dλ</strong> - Wavelength increment
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Normalized Form</div>
+                            J = ∫ [F_D(λ)/∫F_D(λ)dλ] × ε_A(λ) × λ⁴ dλ
+                        </div>
+                        
+                        <div class="special-note">
+                            <strong>Important:</strong> The donor spectrum must be normalized to unit area before calculating J. The λ⁴ term arises from the frequency dependence of dipole-dipole coupling.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="card-title">FRET Rate Constant</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">Energy Transfer Rate</div>
+                            k_ET = (1/τ_D) × (R₀/r)⁶
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>k_ET</strong> - Energy transfer rate constant (s⁻¹)<br>
+                            <strong>τ_D</strong> - Donor fluorescence lifetime without acceptor (s)<br>
+                            <strong>R₀</strong> - Förster distance (nm)<br>
+                            <strong>r</strong> - Donor-acceptor distance (nm)
+                        </div>
+
+                        <div class="special-note">
+                            <strong>🌡️ Temperature-Dependent Considerations:</strong> Energy transfer rates are temperature-dependent through several mechanisms:
+                            <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                                <li><strong>Fluorescence lifetime (τ_D)</strong>: Varies with temperature due to non-radiative decay pathways</li>
+                                <li><strong>Spectral overlap (J)</strong>: Temperature broadens absorption/emission spectra</li>
+                                <li><strong>Molecular dynamics</strong>: Affects distance distributions and orientations</li>
+                                <li><strong>Dielectric properties</strong>: Temperature-dependent refractive index changes</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Temperature-Dependent Rate Implementation</div>
+                            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;">
+                                def calculate_temperature_dependent_rate(r, T=298):<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Temperature-dependent lifetime<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;tau_D = tau_0 * np.exp(E_a / (k_B * T))<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Temperature-dependent spectral overlap<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;J_T = calculate_spectral_overlap(T)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Temperature-dependent dielectric<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;n_T = calculate_refractive_index(T)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;# Modified rate calculation<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;k_ET = (8.79e-25) * (kappa**2 * phi_D * J_T) /<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(n_T**4 * tau_D * r**6)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;return k_ET
+                            </div>
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Alternative Form Using Quantum Yield</div>
+                            k_ET = (8.79 × 10⁻²⁵) × (κ² × Φ_D × J) / (n⁴ × τ_D × r⁶)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dexter Energy Transfer Section -->
+            <section id="dexter" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Dexter Energy Transfer (DET)</h2>
+                    <p class="section-subtitle">Short-range electron exchange mechanism</p>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3 class="card-title">Fundamental Principle</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Dexter energy transfer is a short-range mechanism that involves the simultaneous exchange of electrons between donor and acceptor molecules. Unlike FRET, DET requires:</p>
+                        <ul>
+                            <li>Direct wavefunction overlap between donor and acceptor</li>
+                            <li>Very short distances (< 1 nm, typically collisional)</li>
+                            <li>Spectral overlap between donor emission and acceptor absorption</li>
+                            <li>Spin conservation (singlet-singlet or triplet-triplet transfer)</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h3>DET is a quantum mechanical exchange process where two electrons are simultaneously exchanged: one from the donor's excited state and one from the acceptor's ground state.</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="card-title">Dexter Rate Formula</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="formula-box">
+                            <div class="formula-title">Primary Dexter Rate Equation</div>
+                            k_Dexter = K × J × exp(-2R_DA/L)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>k_Dexter</strong> - Dexter energy transfer rate (s⁻¹)<br>
+                            <strong>K</strong> - Experimental pre-exponential factor (s⁻¹)<br>
+                            <strong>J</strong> - Normalized spectral overlap integral (dimensionless)<br>
+                            <strong>R_DA</strong> - Distance between donor and acceptor centers (Å)<br>
+                            <strong>L</strong> - Sum of van der Waals radii (Å)
+                        </div>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Alternative Form Using Dipole Moments</div>
+                            k_Dexter ∝ (D_D² × D_A²) / R_DA⁶
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>D_D</strong> - Donor transition dipole moment (Debye)<br>
+                            <strong>D_A</strong> - Acceptor transition dipole moment (Debye)<br>
+                            <strong>R_DA</strong> - Donor-acceptor distance (Å)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="card-title">Distance Dependence</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>The key difference between FRET and DET is the distance dependence:</p>
+                        
+                        <table class="comparison-table">
+                            <tr>
+                                <th>Mechanism</th>
+                                <th>Distance Dependence</th>
+                                <th>Effective Range</th>
+                                <th>Physical Origin</th>
+                            </tr>
+                            <tr>
+                                <td><strong>FRET</strong></td>
+                                <td>R⁻⁶ (power law)</td>
+                                <td>1-10 nm</td>
+                                <td>Dipole-dipole coupling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DET</strong></td>
+                                <td>exp(-2R/L) (exponential)</td>
+                                <td>< 1 nm</td>
+                                <td>Wavefunction overlap</td>
+                            </tr>
+                        </table>
+
+                        <div class="special-note">
+                            <strong>Critical Difference:</strong> The exponential decay in DET makes it extremely sensitive to distance changes at short range, while FRET's R⁻⁶ dependence provides a more gradual change over longer distances.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3 class="card-title">Wavefunction Overlap Requirement</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>DET requires significant overlap between the donor and acceptor electron clouds. This overlap can be expressed as:</p>
+                        
+                        <div class="formula-box">
+                            <div class="formula-title">Overlap Integral</div>
+                            S = ∫ ψ_D*(r) × ψ_A(r) dτ
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>S</strong> - Overlap integral (dimensionless)<br>
+                            <strong>ψ_D*(r)</strong> - Complex conjugate of donor wavefunction<br>
+                            <strong>ψ_A(r)</strong> - Acceptor wavefunction<br>
+                            <strong>dτ</strong> - Volume element
+                        </div>
+
+                        <p>The Dexter rate is proportional to the square of the overlap integral:</p>
+                        <div class="formula-box">
+                            k_Dexter ∝ |S|²
+                        </div>
+                        
+                        <div class="special-note">
+                            <strong>Physical Meaning:</strong> |S|² represents the probability of finding the electron in the region where both donor and acceptor wavefunctions are significant.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3 class="card-title">Spin Conservation in DET</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>DET must conserve total spin angular momentum. This leads to two main pathways:</p>
+                        
+                        <h4>Singlet-Singlet Transfer:</h4>
+                        <ul>
+                            <li>D*(S₁) + A(S₀) → D(S₀) + A*(S₁)</li>
+                            <li>Both donor and acceptor remain in singlet states</li>
+                            <li>Most common type of DET</li>
+                        </ul>
+
+                        <h4>Triplet-Tiplet Transfer:</h4>
+                        <ul>
+                            <li>D*(T₁) + A(S₀) → D(S₀) + A*(T₁)</li>
+                            <li>Requires intersystem crossing in donor or acceptor</li>
+                            <li>Important in phosphorescent systems</li>
+                        </ul>
+
+                        <div class="formula-box">
+                            <div class="formula-title">Spin Selection Rule</div>
+                            ΔS_total = 0
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>ΔS_total</strong> - Change in total spin angular momentum<br>
+                            Must equal zero for DET to occur
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quantum Mechanical Foundation Section -->
+            <section id="quantum" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Quantum Mechanical Foundation</h2>
+                    <p class="section-subtitle">Fermi's Golden Rule and theoretical basis</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3 class="card-title">Fermi's Golden Rule</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Fermi's Golden Rule provides the fundamental quantum mechanical description of transition rates between states. For energy transfer:</p>
+                        
+                        <div class="formula-box">
+                            <div class="formula-title">Fermi's Golden Rule for Energy Transfer</div>
+                            k_ET = (2π/ℏ) × |⟨f|H'|i⟩|² × ρ(E_f)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>k_ET</strong> - Energy transfer rate (s⁻¹)<br>
+                            <strong>ℏ</strong> - Reduced Planck constant (J·s)<br>
+                            <strong>⟨f|H'|i⟩</strong> - Matrix element of perturbation Hamiltonian<br>
+                            <strong>ρ(E_f)</strong> - Density of final states at energy E_f
+                        </div>
+
+                        <h4>Matrix Element Interpretation:</h4>
+                        <div class="formula-box">
+                            ⟨f|H'|i⟩ = ∫ ψ_f*(r) × H'(r) × ψ_i(r) dτ
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>ψ_f*(r)</strong> - Complex conjugate of final state wavefunction<br>
+                            <strong>H'(r)</strong> - Perturbation Hamiltonian (interaction)<br>
+                            <strong>ψ_i(r)</strong> - Initial state wavefunction
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-secondary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <h3 class="card-title">FRET from Quantum Mechanics</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>For FRET, the perturbation Hamiltonian is the dipole-dipole interaction:</p>
+                        
+                        <div class="formula-box">
+                            <div class="formula-title">Dipole-Dipole Interaction Hamiltonian</div>
+                            H'_FRET = (1/4πε₀ε_r) × [μ_D·μ_A - 3(μ_D·R̂)(μ_A·R̂)] / R³
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>ε₀</strong> - Vacuum permittivity (F/m)<br>
+                            <strong>ε_r</strong> - Relative dielectric constant<br>
+                            <strong>μ_D</strong> - Donor transition dipole moment<br>
+                            <strong>μ_A</strong> - Acceptor transition dipole moment<br>
+                            <strong>R̂</strong> - Unit vector between molecules<br>
+                            <strong>R</strong> - Distance between molecules
+                        </div>
+
+                        <p>When this Hamiltonian is inserted into Fermi's Golden Rule and integrated over all possible orientations and frequencies, it yields the familiar FRET rate equation with R⁻⁶ distance dependence.</p>
+                    </div>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3 class="card-title">DET from Quantum Mechanics</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>For Dexter transfer, the perturbation is the electron exchange interaction:</p>
+                        
+                        <div class="formula-box">
+                            <div class="formula-title">Exchange Interaction Hamiltonian</div>
+                            H'_DET = J_ex × [ψ_D*(r_A)ψ_A*(r_D) + c.c.]
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>J_ex</strong> - Exchange integral (energy units)<br>
+                            <strong>ψ_D*(r_A)</strong> - Donor wavefunction at acceptor position<br>
+                            <strong>ψ_A*(r_D)</strong> - Acceptor wavefunction at donor position<br>
+                            <strong>c.c.</strong> - Complex conjugate
+                        </div>
+
+                        <p>The exchange integral J_ex contains the exponential distance dependence:</p>
+                        <div class="formula-box">
+                            J_ex ∝ exp(-2R/L)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>R</strong> - Donor-acceptor separation<br>
+                            <strong>L</strong> - Characteristic decay length (sum of van der Waals radii)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <h3 class="card-title">Density of States and Spectral Overlap</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>The density of final states term in Fermi's Golden Rule leads to the spectral overlap requirement:</p>
+                        
+                        <div class="formula-box">
+                            <div class="formula-title">Density of States for Energy Transfer</div>
+                            ρ(E_f) = ρ_A(E_D - E_A) × g_A(E)
+                        </div>
+                        
+                        <div class="param-def">
+                            <strong>ρ_A</strong> - Density of acceptor states<br>
+                            <strong>E_D</strong> - Donor excitation energy<br>
+                            <strong>E_A</strong> - Acceptor ground state energy<br>
+                            <strong>g_A(E)</strong> - Acceptor absorption lineshape function
+                        </div>
+
+                        <p>When integrated over all energies, this gives the spectral overlap integral J that appears in both FRET and DET rate equations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Section -->
+            <section id="comparison" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Comprehensive Comparison</h2>
+                    <p class="section-subtitle">Side-by-side analysis of energy transfer mechanisms</p>
+                </div>
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="card-title">Complete Comparison Table</h3>
+                    </div>
+                    <div class="card-content">
+                        <table class="comparison-table">
+                            <tr>
+                                <th>Property</th>
+                                <th>FRET</th>
+                                <th>Dexter Transfer</th>
+                                <th>Radiative Transfer</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Physical Mechanism</strong></td>
+                                <td>Dipole-dipole coupling</td>
+                                <td>Electron exchange</td>
+                                <td>Photon emission/absorption</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Distance Dependence</strong></td>
+                                <td>R⁻⁶</td>
+                                <td>exp(-2R/L)</td>
+                                <td>No distance dependence</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Effective Range</strong></td>
+                                <td>1-10 nm</td>
+                                <td>< 1 nm</td>
+                                <td>> 10 nm</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spectral Overlap Required</strong></td>
+                                <td>Yes</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Orientation Dependence</strong></td>
+                                <td>Yes (κ² factor)</td>
+                                <td>No (isotropic)</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Medium Effects</strong></td>
+                                <td>Refractive index (n⁻⁴)</td>
+                                <td>Minimal</td>
+                                <td>Strong (absorption)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spin Conservation</strong></td>
+                                <td>Not required</td>
+                                <td>Required</td>
+                                <td>Not required</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wavefunction Overlap</strong></td>
+                                <td>No</td>
+                                <td>Yes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Temperature Dependence</strong></td>
+                                <td>Weak</td>
+                                <td>Moderate</td>
+                                <td>Minimal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Typical Applications</strong></td>
+                                <td>Protein structure, biosensors</td>
+                                <td>Molecular collisions, triplet transfer</td>
+                                <td>Long-range energy migration</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h3 class="card-title">FRET Advantages</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li>Long effective range (up to 10 nm)</li>
+                                <li>Well-established theoretical framework</li>
+                                <li>Quantitative distance measurements</li>
+                                <li>Works in biological environments</li>
+                                <li>Sensitive to conformational changes</li>
+                                <li>Can measure dynamics in real-time</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-minus-circle"></i>
+                            </div>
+                            <h3 class="card-title">FRET Limitations</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li>Requires careful orientation factor consideration</li>
+                                <li>Limited to specific distance range</li>
+                                <li>Requires spectral overlap</li>
+                                <li>Can be affected by photobleaching</li>
+                                <li>Complex data analysis required</li>
+                                <li>Multiple acceptors can complicate interpretation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h3 class="card-title">DET Advantages</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li>Extremely short-range specificity</li>
+                                <li>No orientation dependence</li>
+                                <li>Can transfer triplet excitations</li>
+                                <li>Important in collisional processes</li>
+                                <li>Relevant for solid-state systems</li>
+                                <li>Can enable forbidden transitions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-danger">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-minus-circle"></i>
+                            </div>
+                            <h3 class="card-title">DET Limitations</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul>
+                                <li>Very short effective range (< 1 nm)</li>
+                                <li>Requires direct molecular contact</li>
+                                <li>Difficult to measure experimentally</li>
+                                <li>Strong distance dependence</li>
+                                <td>Limited applications in biology</td>
+                                <li>Requires spin conservation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applications Section -->
+            <section id="applications" class="section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Practical Applications</h2>
+                    <p class="section-subtitle">Real-world implementations of energy transfer theory</p>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card card-primary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <h3 class="card-title">Biological Applications</h3>
+                        </div>
+                        <div class="card-content">
+                            <h4>Protein Structure Analysis:</h4>
+                            <ul>
+                                <li>Measuring distances between protein domains</li>
+                                <li>Monitoring conformational changes</li>
+                                <li>Studying protein-protein interactions</li>
+                                <li>Investigating protein folding/unfolding</li>
+                            </ul>
+
+                            <h4>Cellular Imaging:</h4>
+                            <ul>
+                                <li>Biosensors for ions and metabolites</li>
+                                <li>Enzyme activity monitoring</li>
+                                <li>Receptor-ligand binding studies</li>
+                                <li>Intracellular trafficking visualization</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-secondary">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3 class="card-title">Materials Science</h3>
+                        </div>
+                        <div class="card-content">
+                            <h4>Organic Electronics:</h4>
+                            <ul>
+                                <li>OLED efficiency optimization</li>
+                                <li>Solar cell energy harvesting</li>
+                                <li>Organic laser design</li>
+                                <li>Photovoltaic material development</li>
+                            </ul>
+
+                            <h4>Nanotechnology:</h4>
+                            <ul>
+                                <li>Quantum dot energy transfer</li>
+                                <li>Plasmonic enhancement studies</li>
+                                <li>Nanoparticle sensing applications</li>
+                                <li>Molecular wire design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="card-title">Experimental Methods</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>FRET Measurement Techniques:</h4>
+                        <table class="param-table">
+                            <tr>
+                                <th>Method</th>
+                                <th>Principle</th>
+                                <th>Advantages</th>
+                                <th>Limitations</th>
+                            </tr>
+                            <tr>
+                                <td>Steady-State FRET</td>
+                                <td>Donor quenching, acceptor sensitization</td>
+                                <td>Simple, fast</td>
+                                <td>Qualitative only</td>
+                            </tr>
+                            <tr>
+                                <td>Time-Resolved FRET</td>
+                                <td>Donor lifetime reduction</td>
+                                <td>Quantitative, distance-independent</td>
+                                <td>Requires TCSPC equipment</td>
+                            </tr>
+                            <tr>
+                                <td>Single-Molecule FRET</td>
+                                <td>Individual molecule analysis</td>
+                                <td>Heterogeneity detection</td>
+                                <td>Low throughput, complex</td>
+                            </tr>
+                            <tr>
+                                <td>Fluorescence Anisotropy</td>
+                                <td>Polarization-resolved measurements</td>
+                                <td>Orientation information</td>
+                                <td>Complex analysis</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="card-title">Experimental Considerations</h3>
+                    </div>
+                    <div class="card-content">
+                        <h4>Critical Factors for Accurate FRET Measurements:</h4>
+                        
+                        <div class="param-def">
+                            <strong>1. Proper Donor-Acceptor Pair Selection:</strong><br>
+                            • Good spectral overlap<br>
+                            • Appropriate R₀ for expected distances<br>
+                            • Minimal direct acceptor excitation<br>
+                            • Stable photophysics
+                        </div>
+
+                        <div class="param-def">
+                            <strong>2. Concentration and Labeling:</strong><br>
+                            • Correct donor-to-acceptor stoichiometry<br>
+                            • Avoid aggregation<br>
+                            • Verify labeling efficiency<br>
+                            • Control for incomplete labeling
+                        </div>
+
+                        <div class="param-def">
+                            <strong>3. Instrumentation Settings:</strong><br>
+                            • Proper filter selection<br>
+                            • Minimize bleed-through<br>
+                            • Correct for detector sensitivity<br>
+                            • Account for background fluorescence
+                        </div>
+
+                        <div class="param-def">
+                            <strong>4. Data Analysis:</strong><br>
+                            • Apply appropriate correction factors<br>
+                            • Consider multiple acceptors<br>
+                            • Account for orientation dynamics<br>
+                            • Validate with controls
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Energy Transfer Theory</h3>
+                    <p>A comprehensive guide to FRET, Dexter energy transfer, and quantum mechanical foundations for researchers and students.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#introduction">Introduction</a></li>
+                        <li><a href="#fret">FRET Theory</a></li>
+                        <li><a href="#dexter">Dexter Transfer</a></li>
+                        <li><a href="#quantum">Quantum Foundation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="index.html">Main Project</a></li>
+                        <li><a href="project.html">Research Project</a></li>
+                        <li><a href="references.html">References</a></li>
+                        <li><a href="tools.html">Computational Tools</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Energy Transfer Theory Guide. Comprehensive educational resource for photophysics and quantum chemistry.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Add formula hover effects
+        document.querySelectorAll('.formula-box').forEach(formula => {
+            formula.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            formula.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add table row hover effects
+        document.querySelectorAll('table tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(59, 130, 246, 0.05)';
+                this.style.transition = 'background-color 0.3s ease';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
